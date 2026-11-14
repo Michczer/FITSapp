@@ -31,8 +31,8 @@ int main() {
 		//std::cout << "CURRENT RAMP: " << std::endl;
 		//game.board.TempPrintRamp();
 		std::cout << "BlockSize: " << game.currentBlock.getGridSize() << std::endl;
-		game.currentBlock.rotatePositionsClockwise();
-		game.currentBlock.printPositions();
+		//game.currentBlock.rotatePositionsClockwise();
+		//game.currentBlock.printPositions();
 		//TEMP
 
 		if (game.gameOver) break;
