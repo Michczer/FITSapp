@@ -25,5 +25,5 @@ private:
 	
 	//test
 protected:
-	std::vector<Position> positions;
+	std::vector<Position> tiles;
 };
