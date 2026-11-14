@@ -1,0 +1,43 @@
+#pragma once
+#include "board.h"
+#include "blocks.cpp"
+#include "gamestate.cpp"
+#include "playerstrategy.h"
+
+class Game {
+public:
+	Game();
+	Block GetRandomBlock();
+	Block GetStartingBlock();
+	std::vector<Block> GetAllBlocks();
+	std::vector<Block> GetStartingBlocks();
+	std::vector<Ramp> GetRamps();
+	void ChangeStrategy(PlayerStrategy* strategy);
+	void ChangeState(GameState nextState);
+	void Update();
+	void StartNewGame();
+	void StartNextRound();
+	int blocksLeft();
+	Board board;
+	bool gameOver; // TBD
+	int roundCounter;
+	int totalScore;
+	PlayerStrategy* currentStrategy;
+	Block currentBlock;
+	
+private:
+	void ProcessMove();
+	void MoveBlockLeft();
+	void MoveBlockRight();
+	void MoveBlockDown();
+	void RotateBlock();
+	bool IsBlockOutside();
+	bool BlockFits();
+	void LockBlock();
+	void Reset();
+	std::vector<Block> blocks;
+	std::vector<Block> startingBlocks;
+	std::vector<Ramp> ramps;
+	GameState currentState;
+
+};
