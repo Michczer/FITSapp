@@ -33,6 +33,7 @@ int main() {
 		std::cout << "BlockSize: " << game.currentBlock.getGridSize() << std::endl;
 		//game.currentBlock.rotatePositionsClockwise();
 		//game.currentBlock.printPositions();
+		// TEST TEST TEST
 		//TEMP
 
 		if (game.gameOver) break;
