@@ -30,15 +30,10 @@ int main() {
 		std::cout << "    " << game.currentStrategy->lastMoveCommand.discard << std::endl;
 		//std::cout << "CURRENT RAMP: " << std::endl;
 		//game.board.TempPrintRamp();
-		std::cout << "BlockSize: " << game.currentBlock.getGridSize() << std::endl;
-		//game.currentBlock.rotatePositionsClockwise();
-		//game.currentBlock.printPositions();
-		// TEST TEST TEST
-		//TEMP
 
 		if (game.gameOver) break;
 
-		Sleep(5000);
+		Sleep(1000);
 	}
 	std::cout << "Score: " << game.totalScore << std::endl;
 }
