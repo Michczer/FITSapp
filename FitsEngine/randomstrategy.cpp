@@ -11,7 +11,8 @@ RandomStrategy::RandomStrategy()
 MoveCommand RandomStrategy::GetNextMove(Game game)
 {
     srand(time(0));
-    int moveOffset = rand() % (2 - -2 + 1) + -2;
+    //int moveOffset = rand() % (2 - -2 + 1) + -2;
+    int moveOffset = rand() % 4;
     int rotationState = rand() % 4;
     //bool discard = (rand() % 4 == 0);
     bool discard = false;

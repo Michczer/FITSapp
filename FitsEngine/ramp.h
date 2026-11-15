@@ -6,7 +6,6 @@ public:
 	Ramp();
 	int GetCellValue(int x, int y);
 	int id;
-	bool shapes;
 	int grid[12][6];
 protected:
 };

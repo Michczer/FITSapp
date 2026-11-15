@@ -5,8 +5,6 @@
 
 Block::Block()
 {
-	cellSize = 30;
-	rotationState = 0;
 	rowOffset = 0;
 	columnOffset = 0;
 
@@ -42,6 +40,26 @@ void Block::UndoRotation()
 
 		item.row = n - 1 - old_y;
 		item.column = old_x;
+	}
+}
+
+void Block::FlipHorizontally() //Potencjalnie pion i poziom są na odwrót.
+{
+	int n = getGridSize();
+
+	for (Position& item : tiles) {
+		int old_column = item.column;
+		item.column = n - 1 - old_column;
+	}
+}
+
+void Block::FlipVertically()
+{
+	int n = getGridSize();
+
+	for (Position& item : tiles) {
+		int old_row = item.row;
+		item.row = n - 1 - old_row;
 	}
 }
 

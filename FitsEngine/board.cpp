@@ -21,10 +21,10 @@ void Board::Print()
 	for (int row = 0; row < numRows; row++) {
 		for (int column = 0; column < numCols; column++) {
 			if (grid[row][column] == 0) {
-				std::cout << "-" << " ";
+				std::cout << "." << " ";
 			}
 			else {
-				std::cout << grid[row][column] << " ";
+				std::cout << grid[row][column]%10 << " ";
 			}
 		}
 		std::cout << std::endl;

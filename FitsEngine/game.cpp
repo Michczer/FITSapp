@@ -30,14 +30,14 @@ Block Game::GetStartingBlock()
 	return startingBlock;
 }
 
-std::vector<Block> Game::GetAllBlocks() //Pozamieniać na poprawne 16 klocków
+std::vector<Block> Game::GetAllBlocks()
 {
-	return { IBlock(), JBlock(), LBlock(), OBlock(), SBlock(), ZBlock(), TBlock() };
+	return { Block1(), Block2(), Block3(), Block4(), Block5(), Block6(), Block7(), Block8(), Block9(), Block10(), Block11(), Block12(), Block13(), Block14(), Block15(), Block16() };
 }
 
 std::vector<Block> Game::GetStartingBlocks() // Pozamieniać na poprawne 4 klocki
 {
-	return { IBlock(), JBlock(), LBlock(), OBlock() };
+	return { Block1(), Block10(), Block13(), Block16() };
 }
 
 std::vector<Ramp> Game::GetRamps() {

@@ -7,19 +7,15 @@ class Block {
 public:
 	Block();
 	int id;
-	std::map<int, std::vector<Position>> cells;
 	void Move(int rows, int columns);
 	void Rotate();
 	void UndoRotation();
+	void FlipHorizontally();
+	void FlipVertically();
 	std::vector<Position> GetCellPositions();
 
-	int getGridSize();
-	void rotatePositionsClockwise();
-	void rotatePositionsCounterClockwise();
-	void printPositions();
 private:
-	int cellSize;
-	int rotationState;
+	int getGridSize();
 	int rowOffset;
 	int columnOffset;
 	

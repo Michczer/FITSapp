@@ -4,8 +4,6 @@ class RoundOneRamp :public Ramp {
 public:
 	RoundOneRamp() : Ramp() {
 		id = 1;
-        
-        shapes = false;
 	}
 };
 
@@ -21,8 +19,6 @@ public:
         grid[7][0] = 1;
         grid[7][1] = 1;
         grid[9][3] = 2;
-
-        shapes = false;
     }
 };
 
@@ -46,8 +42,6 @@ public:
         grid[8][5] = -5;
         grid[9][4] = 2;
         grid[10][2] = 5;
-
-        shapes = false;
     }
 };
 
@@ -66,7 +60,5 @@ public:
         grid[8][1] = 4;
         grid[9][4] = 4;
         grid[10][0] = 5;
-
-        shapes = true;
     }
 };
