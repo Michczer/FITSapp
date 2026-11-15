@@ -35,7 +35,7 @@ std::vector<Block> Game::GetAllBlocks()
 	return { Block1(), Block2(), Block3(), Block4(), Block5(), Block6(), Block7(), Block8(), Block9(), Block10(), Block11(), Block12(), Block13(), Block14(), Block15(), Block16() };
 }
 
-std::vector<Block> Game::GetStartingBlocks() // Pozamieniać na poprawne 4 klocki
+std::vector<Block> Game::GetStartingBlocks()
 {
 	return { Block1(), Block10(), Block13(), Block16() };
 }
