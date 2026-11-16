@@ -19,7 +19,6 @@ private:
 	int rowOffset;
 	int columnOffset;
 	
-	//test
 protected:
 	std::vector<Position> tiles;
 };

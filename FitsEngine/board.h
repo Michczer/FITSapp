@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "ramps.cpp"
+#include "ramps.h"
 
 class Board {
 public:

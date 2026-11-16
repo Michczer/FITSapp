@@ -39,6 +39,9 @@
     <ClInclude Include="movecommand.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ramps.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="blocks.cpp">

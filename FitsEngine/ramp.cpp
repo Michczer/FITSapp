@@ -2,6 +2,10 @@
 
 Ramp::Ramp()
 {
+
+	numRows = 12;
+	numCols = 6;
+
 	for (int row = 0; row < 12; row++) {
 		for (int column = 0; column < 6; column++) {
 			grid[row][column] = 0;
@@ -12,4 +16,9 @@ Ramp::Ramp()
 int Ramp::GetCellValue(int x, int y)
 {
 	return grid[x][y];
+}
+
+int Ramp::CalculateScore(int grid[][6])
+{
+	return 0;
 }

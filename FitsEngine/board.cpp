@@ -49,72 +49,7 @@ bool Board::IsCellEmpty(int row, int column)
 
 int Board::CalculateScore(int round) // Rozłożyć
 {
-	int score = 0;
-
-	switch (round) {
-	case 0:
-		//Punkt za rząd - R1
-		for (int row = 0; row < numRows; row++) {
-			if (IsRowFull(row)) score++;
-		}
-		break;
-	case 1:
-	case 2:
-		// Dodaj/Odejmij wartość z wkładki
-		for (int row = 0; row < 12; row++) {
-			for (int column = 0; column < 6; column++) {
-				int sym = ramp.GetCellValue(row, column);
-				bool isVisible = (grid[row][column] == 0);
-
-				if (sym != 0 && isVisible) {
-					score += sym;	
-				}
-			}
-		}
-
-		break;
-	case 3:
-		// Kształty
-		int visibleCounts[6] = { 0 };
-
-		for (int row = 0; row < 12; row++) {
-			for (int column = 0; column < 6; column++) {
-				int sym = ramp.GetCellValue(row, column);
-				bool isVisible = (grid[row][column] == 0);
-
-				if (sym >= 1 && sym <= 5) {
-					if (isVisible) {
-						visibleCounts[sym]++;
-					}
-				}
-			}
-		}
-
-		//Sprawdzanie par
-		for (int i = 1; i <= 5; ++i) {
-			if (visibleCounts[i] == 2) {
-				score += 3; 
-			}
-			else if (visibleCounts[i] == 1) {
-				score -= 3;
-			}
-		}
-		break;
-	}
-
-	//Odejmowanie punktów za odkryte puste pola
-	for (int row = 0; row < 12; row++) {
-		for (int column = 0; column < 6; column++) {
-			int sym = ramp.GetCellValue(row, column);
-			bool isVisible = (grid[row][column] == 0);
-
-			if (sym == 0 && isVisible) {
-				score -= 1;
-			}
-		}
-	}
-
-	return score;
+	return ramp.CalculateScore(grid);
 }
 
 void Board::TempPrintRamp()

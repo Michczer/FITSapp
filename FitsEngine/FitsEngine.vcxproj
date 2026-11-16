@@ -146,6 +146,7 @@
     <ClInclude Include="playerstrategy.h" />
     <ClInclude Include="position.h" />
     <ClInclude Include="ramp.h" />
+    <ClInclude Include="ramps.h" />
     <ClInclude Include="randomstrategy.h" />
   </ItemGroup>
   <ItemGroup>

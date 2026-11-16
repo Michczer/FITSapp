@@ -28,8 +28,8 @@ int main() {
 		std::cout << "    " << game.currentStrategy->lastMoveCommand.moveOffset << std::endl;
 		std::cout << "    " << game.currentStrategy->lastMoveCommand.rotationState << std::endl;
 		std::cout << "    " << game.currentStrategy->lastMoveCommand.discard << std::endl;
-		//std::cout << "CURRENT RAMP: " << std::endl;
-		//game.board.TempPrintRamp();
+		std::cout << "CURRENT RAMP: " << std::endl;
+		game.board.TempPrintRamp();
 
 		if (game.gameOver) break;
 
