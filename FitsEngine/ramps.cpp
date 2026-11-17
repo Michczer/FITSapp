@@ -19,7 +19,7 @@ int RoundOneRamp::CalculateScore(int grid[][6])
     for (int row = 0; row < 12; row++) { //Odejmowanie punktów za odkryte puste pola
         for (int column = 0; column < 6; column++) {
             int sym = GetCellValue(row, column);
-            bool isVisible = (grid[row][column] == 0);
+            bool isVisible = (grid[row+4][column] == 0);
 
             if (sym == 0 && isVisible) {
                 score -= 1;
@@ -61,7 +61,7 @@ int RoundTwoRamp::CalculateScore(int grid[][6])
     for (int row = 0; row < 12; row++) {
         for (int column = 0; column < 6; column++) {
             int sym = GetCellValue(row, column);
-            bool isVisible = (grid[row][column] == 0);
+            bool isVisible = (grid[row+4][column] == 0);
 
             if (sym != 0 && isVisible) {
                 score += sym;
@@ -106,7 +106,7 @@ int RoundThreeRamp::CalculateScore(int grid[][6])
     for (int row = 0; row < 12; row++) {
         for (int column = 0; column < 6; column++) {
             int sym = GetCellValue(row, column);
-            bool isVisible = (grid[row][column] == 0);
+            bool isVisible = (grid[row+4][column] == 0);
 
             if (sym != 0 && isVisible) {
                 score += sym;
@@ -148,7 +148,7 @@ int RoundFourRamp::CalculateScore(int grid[][6])
     for (int row = 0; row < 12; row++) {
         for (int column = 0; column < 6; column++) {
             int sym = GetCellValue(row, column);
-            bool isVisible = (grid[row][column] == 0);
+            bool isVisible = (grid[row+4][column] == 0);
 
             if (sym >= 1 && sym <= 5) {
                 if (isVisible) {

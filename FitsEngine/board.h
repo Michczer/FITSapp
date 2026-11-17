@@ -8,14 +8,14 @@ public:
 	void Initialize();
 	void Print();
 	void InsertRamp(Ramp ramp);
+	void WriteToGrid(int x, int y, int value);
 	bool IsCellOutside(int row, int column);
 	bool IsCellEmpty(int row, int column);
 	int CalculateScore(int round);
-	int grid[12][6];
+	int grid[16][6];
 
 	void TempPrintRamp();
 private:
-	bool IsRowFull(int row);
 	int numRows;
 	int numCols;
 	Ramp ramp;

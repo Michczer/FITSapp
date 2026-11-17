@@ -2,7 +2,7 @@
 #include <iostream>
 
 Board::Board() {
-	numRows = 12;
+	numRows = 16;
 	numCols = 6;
 	Initialize();
 }
@@ -21,7 +21,8 @@ void Board::Print()
 	for (int row = 0; row < numRows; row++) {
 		for (int column = 0; column < numCols; column++) {
 			if (grid[row][column] == 0) {
-				std::cout << "." << " ";
+				if (row < 4) std::cout << "  ";
+				else std::cout << "." << " ";
 			}
 			else {
 				std::cout << grid[row][column]%10 << " ";
@@ -47,7 +48,7 @@ bool Board::IsCellEmpty(int row, int column)
 }
 
 
-int Board::CalculateScore(int round) // Rozłożyć
+int Board::CalculateScore(int round)
 {
 	return ramp.CalculateScore(grid);
 }
@@ -68,12 +69,7 @@ void Board::InsertRamp(Ramp ramp)
 	return;
 }
 
-bool Board::IsRowFull(int row)
+void Board::WriteToGrid(int x, int y, int value)
 {
-	for (int column = 0; column < numCols; column++) {
-		if (grid[row][column] == 0) {
-			return false;
-		}
-	}
-	return true;
+	grid[x][y] = value;
 }

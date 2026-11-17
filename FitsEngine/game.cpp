@@ -213,7 +213,7 @@ void Game::LockBlock()
 
 	std::vector<Position> tiles = currentBlock.GetCellPositions();
 	for (Position item : tiles) {
-		board.grid[item.row][item.column] = currentBlock.id;
+		board.WriteToGrid(item.row, item.column, currentBlock.id);
 	}
 
 	if (blocks.size() == 0 ) {
