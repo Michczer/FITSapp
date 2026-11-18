@@ -12,6 +12,7 @@ public:
 	void UndoRotation();
 	void FlipHorizontally();
 	void FlipVertically();
+	void ResetPosition();
 	std::vector<Position> GetCellPositions();
 
 private:

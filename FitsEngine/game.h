@@ -32,6 +32,7 @@ private:
 	void MoveBlockDown();
 	void RotateBlock();
 	bool IsBlockOutside();
+	bool IsBlockInBufferZone();
 	bool BlockFits();
 	void LockBlock();
 	void Reset();

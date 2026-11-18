@@ -63,6 +63,12 @@ void Block::FlipVertically()
 	}
 }
 
+void Block::ResetPosition()
+{
+	columnOffset = 0;
+	rowOffset = 0;
+}
+
 std::vector<Position> Block::GetCellPositions()
 {
 	std::vector<Position> movedTiles;

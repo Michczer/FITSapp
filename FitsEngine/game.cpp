@@ -172,11 +172,20 @@ void Game::MoveBlockRight()
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Move(0, -1);
 }
 
-void Game::MoveBlockDown() { /////////////////////// Tu sprawdzanie u góry zrobić
+
+// Powinienem zrobić coś w stylu przeniesienie bloku na dół, sprawdzenie czy ruch jest poprawny, i jak nie to cofnięcie
+// Pewnie jakaś reset block metoda
+// Jak nie ma żadnych poprawnych ruchów to skipujemy
+// Zakończneie MoveBlockDown bez zlockowania kafelka powinno przejść do wyboru nastepnego ruchu
+void Game::MoveBlockDown() {
 	if (gameOver) return;
 	while (1) {
 		currentBlock.Move(1, 0);
 		if (IsBlockOutside() || BlockFits() == false) {
+			if (IsBlockInBufferZone()) {
+				currentBlock.ResetPosition();
+				return;
+			}
 			currentBlock.Move(-1, 0);
 			LockBlock();
 			return;
@@ -192,6 +201,18 @@ bool Game::IsBlockOutside()
 			return true;
 		}
 	}
+	return false;
+}
+
+bool Game::IsBlockInBufferZone()
+{
+	std::vector<Position> tiles = currentBlock.GetCellPositions();
+	for (Position item : tiles) {
+		if (item.row < 5) {
+			return true;
+		}
+	}
+
 	return false;
 }
 
