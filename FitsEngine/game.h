@@ -11,7 +11,7 @@ public:
 	Block GetStartingBlock();
 	std::vector<Block> GetAllBlocks();
 	std::vector<Block> GetStartingBlocks();
-	std::vector<Ramp> GetRamps();
+	std::vector<Ramp*> GetRamps();
 	void ChangeStrategy(PlayerStrategy* strategy);
 	void ChangeState(GameState nextState);
 	void Update();
@@ -21,6 +21,7 @@ public:
 	Board board;
 	bool gameOver; // TBD
 	int roundCounter;
+	int failedAttemps;
 	int totalScore;
 	PlayerStrategy* currentStrategy;
 	Block currentBlock;
@@ -38,7 +39,13 @@ private:
 	void Reset();
 	std::vector<Block> blocks;
 	std::vector<Block> startingBlocks;
-	std::vector<Ramp> ramps;
+
+	RoundOneRamp r1;
+	RoundTwoRamp r2;
+	RoundThreeRamp r3;
+	RoundFourRamp r4;
+
+	std::vector<Ramp*> ramps;
 	GameState currentState;
 
 };

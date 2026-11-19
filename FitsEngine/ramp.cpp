@@ -18,7 +18,7 @@ int Ramp::GetCellValue(int x, int y)
 	return grid[x][y];
 }
 
-int Ramp::CalculateScore(int grid[][6])
+int Ramp::CalculateScore(int grid[][6]) ///////
 {
 	return 0;
 }

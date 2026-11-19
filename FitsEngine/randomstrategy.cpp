@@ -15,7 +15,7 @@ MoveCommand RandomStrategy::GetNextMove(Game game)
     int moveOffset = rand() % 4;
     int rotationState = rand() % 4;
     //bool discard = (rand() % 4 == 0);
-    bool discard = false;
+    bool discard = (game.failedAttemps > 5);
 
     MoveCommand MC{ moveOffset, rotationState, discard };
 

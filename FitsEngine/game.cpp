@@ -8,8 +8,14 @@ Game::Game()
 	currentBlock = GetStartingBlock();
 	currentState = GameState::Playing;
 	roundCounter = 0;
+	failedAttemps = 0;
 	totalScore = 0;
-	ramps = GetRamps();
+
+	r1 = RoundOneRamp();
+	r2 = RoundTwoRamp();
+	r3 = RoundThreeRamp();
+	r4 = RoundFourRamp();
+	ramps = { &r1, &r2, &r3, &r4 };
 
 	board.InsertRamp(ramps[roundCounter]);
 }
@@ -40,8 +46,13 @@ std::vector<Block> Game::GetStartingBlocks()
 	return { Block1(), Block10(), Block13(), Block16() };
 }
 
-std::vector<Ramp> Game::GetRamps() {
-	return { RoundOneRamp(), RoundTwoRamp(), RoundThreeRamp(), RoundFourRamp() };
+std::vector<Ramp*> Game::GetRamps() {
+	RoundOneRamp r1;
+	RoundTwoRamp r2;
+	RoundThreeRamp r3;
+	RoundFourRamp r4;
+	std::vector<Ramp*> rmp = { &r1, &r2, &r3, &r4 };
+	return rmp;
 }
 
 void Game::ChangeStrategy(PlayerStrategy* strategy)
@@ -110,6 +121,7 @@ void Game::StartNewGame()
 	currentBlock = GetStartingBlock();
 	roundCounter = 0;
 	totalScore = 0;
+	failedAttemps = 0;
 	board.InsertRamp(ramps[roundCounter]);
 	ChangeState(GameState::Playing);
 }
@@ -143,8 +155,10 @@ void Game::ProcessMove()
 	int rotationState = currentStrategy->lastMoveCommand.rotationState;
 	bool discard = currentStrategy->lastMoveCommand.discard;
 
-	if (discard) return;
-	
+	if (discard) {
+		failedAttemps = 0;
+		return;
+	}
 	for (int i = 0; i < rotationState; i++) {
 		RotateBlock();
 	}
@@ -182,12 +196,14 @@ void Game::MoveBlockDown() {
 	while (1) {
 		currentBlock.Move(1, 0);
 		if (IsBlockOutside() || BlockFits() == false) {
-			if (IsBlockInBufferZone()) {
+			if (IsBlockInBufferZone()) { // No space on the board
 				currentBlock.ResetPosition();
+				failedAttemps += 1;
 				return;
 			}
 			currentBlock.Move(-1, 0);
 			LockBlock();
+			failedAttemps = 0;
 			return;
 		}
 	}

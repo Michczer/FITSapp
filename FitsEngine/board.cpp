@@ -50,22 +50,22 @@ bool Board::IsCellEmpty(int row, int column)
 
 int Board::CalculateScore(int round)
 {
-	return ramp.CalculateScore(grid);
+	return ramp->CalculateScore(grid);
 }
 
 void Board::TempPrintRamp()
 {
 	for (int row = 0; row < numRows; row++) {
 		for (int column = 0; column < numCols; column++) {
-			std::cout << ramp.grid[row][column] << " ";
+			std::cout << ramp->grid[row][column] << " ";
 		}
 		std::cout << std::endl;
 	}
 }
 
-void Board::InsertRamp(Ramp ramp)
+void Board::InsertRamp(Ramp* r)
 {
-	this->ramp = ramp;
+	ramp = r;
 	return;
 }
 

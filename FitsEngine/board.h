@@ -7,7 +7,7 @@ public:
 	Board();
 	void Initialize();
 	void Print();
-	void InsertRamp(Ramp ramp);
+	void InsertRamp(Ramp* r);
 	void WriteToGrid(int x, int y, int value);
 	bool IsCellOutside(int row, int column);
 	bool IsCellEmpty(int row, int column);
@@ -18,5 +18,5 @@ public:
 private:
 	int numRows;
 	int numCols;
-	Ramp ramp;
+	Ramp* ramp;
 };
