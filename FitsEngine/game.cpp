@@ -46,15 +46,6 @@ std::vector<Block> Game::GetStartingBlocks()
 	return { Block1(), Block10(), Block13(), Block16() };
 }
 
-std::vector<Ramp*> Game::GetRamps() {
-	RoundOneRamp r1;
-	RoundTwoRamp r2;
-	RoundThreeRamp r3;
-	RoundFourRamp r4;
-	std::vector<Ramp*> rmp = { &r1, &r2, &r3, &r4 };
-	return rmp;
-}
-
 void Game::ChangeStrategy(PlayerStrategy* strategy)
 {
 	currentStrategy = strategy;
@@ -66,7 +57,7 @@ void Game::ChangeState(GameState nextState)
 
 	switch (currentState) {
 	case GameState::Transition:
-		totalScore += board.CalculateScore(roundCounter);
+		totalScore += board.CalculateScore();
 		StartNextRound();
 		break;
 	case GameState::MainMenu:

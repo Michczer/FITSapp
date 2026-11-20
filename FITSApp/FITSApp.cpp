@@ -24,7 +24,7 @@ int main() {
 		game.board.Print();
 		std::cout << "CURRENT ROUND: " << game.roundCounter + 1 << std::endl;
 		std::cout << "BLOCKS LEFT: " << game.blocksLeft() << std::endl;
-		std::cout << "CURRENT SCORE: " << game.board.CalculateScore(0) << std::endl;
+		std::cout << "CURRENT SCORE: " << game.board.CalculateScore() << std::endl;
 		std::cout << "FAILED ATTEMPS: " << game.failedAttemps << std::endl;
 		std::cout << "LAST MOVE: " << std::endl;
 		std::cout << "    " << game.currentStrategy->lastMoveCommand.moveOffset << std::endl;

@@ -11,7 +11,6 @@ public:
 	Block GetStartingBlock();
 	std::vector<Block> GetAllBlocks();
 	std::vector<Block> GetStartingBlocks();
-	std::vector<Ramp*> GetRamps();
 	void ChangeStrategy(PlayerStrategy* strategy);
 	void ChangeState(GameState nextState);
 	void Update();

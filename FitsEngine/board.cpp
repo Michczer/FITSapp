@@ -48,7 +48,7 @@ bool Board::IsCellEmpty(int row, int column)
 }
 
 
-int Board::CalculateScore(int round)
+int Board::CalculateScore()
 {
 	return ramp->CalculateScore(grid);
 }
