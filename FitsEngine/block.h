@@ -15,10 +15,10 @@ public:
 	void ResetPosition();
 	std::vector<Position> GetCellPositions();
 
-private:
-	int getGridSize();
 	int rowOffset;
 	int columnOffset;
+private:
+	int getGridSize();
 	
 protected:
 	std::vector<Position> tiles;

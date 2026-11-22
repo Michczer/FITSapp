@@ -8,5 +8,6 @@ public:
 	PlayerStrategy();
 	MoveCommand lastMoveCommand;
 	virtual MoveCommand GetNextMove(Game game);
+	virtual int TestGetNextMove(Game game);
 	virtual bool ContinueToNextRound();
 };

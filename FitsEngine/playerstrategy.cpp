@@ -17,6 +17,10 @@ MoveCommand PlayerStrategy::GetNextMove(Game game)
     lastMoveCommand = MC;
     return lastMoveCommand;
 }
+int PlayerStrategy::TestGetNextMove(Game game)
+{
+    return 0;
+}
 bool PlayerStrategy::ContinueToNextRound()
 {
     return true;

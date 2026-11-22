@@ -1,4 +1,5 @@
 #include "game.h"
+#include <iostream>
 
 Game::Game()
 {
@@ -88,10 +89,14 @@ void Game::Update()
 	case GameState::Playing:
 		//Pobieramy ruch od gracza/strategii/kontrolera
 		//Wykonujemy podany ruch
-		currentStrategy->GetNextMove(*this);
-		ProcessMove();
+		//currentStrategy->GetNextMove(*this);
+		//ProcessMove();
+		int move = 0;
+		move = currentStrategy->TestGetNextMove(*this);
 
-		if (currentStrategy->lastMoveCommand.discard) {
+		TestProcessMove(move);
+
+		if (move == 5) {
 			if (blocks.size() == 0) {
 				ChangeState(GameState::Transition);
 				break;
@@ -99,8 +104,6 @@ void Game::Update()
 			currentBlock = GetRandomBlock();
 			break;
 		}
-
-		MoveBlockDown();
 		break;
 	}
 
@@ -163,6 +166,33 @@ void Game::ProcessMove()
 
 }
 
+void Game::TestProcessMove(int move)
+{
+
+	//Left, Right, Rotate Clockwise, Flip V, Down, Discard
+	std::cout << std::endl << "MOVE: " << move << std::endl;
+ 	switch (move) {
+	case 0:
+		MoveBlockLeft();
+		break;
+	case 1:
+		MoveBlockRight();
+		break;
+	case 2:
+		RotateBlock();
+		break;
+	case 3:
+		currentBlock.FlipHorizontally();
+		break;
+	case 4:
+		MoveBlockDown();
+		break;
+	case 5:
+		break;
+	}
+
+}
+
 void Game::MoveBlockLeft()
 {
 	if (gameOver) return;
@@ -187,7 +217,7 @@ void Game::MoveBlockDown() {
 	while (1) {
 		currentBlock.Move(1, 0);
 		if (IsBlockOutside() || BlockFits() == false) {
-			if (IsBlockInBufferZone()) { // No space on the board
+			if (IsBlockInBufferZone()) { // No space on the board / Exits before the block can be locked
 				currentBlock.ResetPosition();
 				failedAttemps += 1;
 				return;

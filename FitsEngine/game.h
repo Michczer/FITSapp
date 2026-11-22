@@ -27,6 +27,7 @@ public:
 	
 private:
 	void ProcessMove();
+	void TestProcessMove(int move);
 	void MoveBlockLeft();
 	void MoveBlockRight();
 	void MoveBlockDown();
