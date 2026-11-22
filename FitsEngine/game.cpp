@@ -91,12 +91,12 @@ void Game::Update()
 		//Wykonujemy podany ruch
 		//currentStrategy->GetNextMove(*this);
 		//ProcessMove();
-		int move = 0;
-		move = currentStrategy->TestGetNextMove(*this);
+		
+		currentStrategy->GetNextMove(*this);
 
-		TestProcessMove(move);
+		ProcessMove(currentStrategy->lastMoveCommand);
 
-		if (move == 5) {
+		if (currentStrategy->lastMoveCommand == MoveCommand::Discard) {
 			if (blocks.size() == 0) {
 				ChangeState(GameState::Transition);
 				break;
@@ -143,51 +143,27 @@ int Game::blocksLeft()
 }
 
 
-void Game::ProcessMove()
+void Game::ProcessMove(MoveCommand mc)
 {
-	int moveOffset = currentStrategy->lastMoveCommand.moveOffset;
-	int rotationState = currentStrategy->lastMoveCommand.rotationState;
-	bool discard = currentStrategy->lastMoveCommand.discard;
-
-	if (discard) {
-		failedAttemps = 0;
-		return;
-	}
-	for (int i = 0; i < rotationState; i++) {
-		RotateBlock();
-	}
-
-	if (moveOffset > 0) {
-		for (int i = 0; i < moveOffset; i++) MoveBlockRight();
-	}
-	else if (moveOffset < 0) {
-		for (int i = 0; i < moveOffset; i++) MoveBlockLeft();
-	}
-
-}
-
-void Game::TestProcessMove(int move)
-{
-
 	//Left, Right, Rotate Clockwise, Flip V, Down, Discard
-	std::cout << std::endl << "MOVE: " << move << std::endl;
- 	switch (move) {
-	case 0:
+
+ 	switch (mc) {
+	case MoveCommand::MoveLeft:
 		MoveBlockLeft();
 		break;
-	case 1:
+	case MoveCommand::MoveRight:
 		MoveBlockRight();
 		break;
-	case 2:
+	case MoveCommand::RotateClockwise:
 		RotateBlock();
 		break;
-	case 3:
+	case MoveCommand::FlipHorizontally:
 		currentBlock.FlipHorizontally();
 		break;
-	case 4:
+	case MoveCommand::MoveDown:
 		MoveBlockDown();
 		break;
-	case 5:
+	case MoveCommand::Discard:
 		break;
 	}
 

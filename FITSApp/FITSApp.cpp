@@ -3,24 +3,21 @@
 #include "game.h"
 #include "randomstrategy.cpp"
 
-
-
-
 int main() {
 
 	Game game = Game();
 	RandomStrategy RS = RandomStrategy();
+	//Visualisator vs = Visualisator();
 
 
 	game.board.Print();
 	game.ChangeStrategy(&RS);
 
+
 	while (1) {
+
 		system("cls");
-
 		game.Update();
-
-
 		//TEMP
 		std::cout << "--[BOARD]--"<< std::endl;
 		game.board.Print();
@@ -30,9 +27,6 @@ int main() {
 		std::cout << "FAILED ATTEMPS: " << game.failedAttemps << std::endl;
 		std::cout << "LAST MOVE: " << std::endl;
 		std::cout << "BLOCK X: " << game.currentBlock.rowOffset << " BLOCK Y: " << game.currentBlock.columnOffset << std::endl;
-		std::cout << "    " << game.currentStrategy->lastMoveCommand.moveOffset << std::endl;
-		std::cout << "    " << game.currentStrategy->lastMoveCommand.rotationState << std::endl;
-		std::cout << "    " << game.currentStrategy->lastMoveCommand.discard << std::endl;
 		//std::cout << "CURRENT RAMP: " << std::endl;
 		//game.board.TempPrintRamp();
 
@@ -43,8 +37,6 @@ int main() {
 		// Then at the end the whole move can be calculated as a difference between starting and final state
 
 		if (game.gameOver) break;
-
 		Sleep(200);
 	}
-	std::cout << "Score: " << game.totalScore << std::endl;
 }

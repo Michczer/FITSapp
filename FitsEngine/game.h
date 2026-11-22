@@ -26,8 +26,7 @@ public:
 	Block currentBlock;
 	
 private:
-	void ProcessMove();
-	void TestProcessMove(int move);
+	void ProcessMove(MoveCommand mc);
 	void MoveBlockLeft();
 	void MoveBlockRight();
 	void MoveBlockDown();
