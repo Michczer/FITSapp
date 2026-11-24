@@ -10,7 +10,7 @@ RenderSnapshot make_snapshot(const Game& game) {
 
 	for (int row = 0; row < 12; ++row) {
 		for (int col = 0; col < 6; ++col) {
-			snap.grid[row][col] = game.board.grid[row][col];
+			snap.grid[row][col] = game.board.grid[row+4][col];
 		}
 	}
 	return snap;
@@ -30,6 +30,7 @@ int main() {
 
 		system("cls");
 		game.Update();
+		snap = make_snapshot(game);
 		visualiser.DrawGame(snap);
 
 		//TEMP
