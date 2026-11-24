@@ -1,10 +1,10 @@
 #pragma once
 #include "game.h"
+#include "RenderSnapshot.h"
 
 class Visualiser {
 public:
-	void Draw();
-	void SetGame(Game game);
-
-
+	Visualiser();
+	~Visualiser();
+	void DrawGame(RenderSnapshot snap);
 };

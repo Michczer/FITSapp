@@ -18,10 +18,16 @@
     <ClInclude Include="visualiser.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RenderSnapshot.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="visualiser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>

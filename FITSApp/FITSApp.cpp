@@ -1,23 +1,37 @@
 #include <iostream>
 #include <Windows.h>
 #include "game.h"
+#include "visualiser.h"
 #include "randomstrategy.cpp"
+
+RenderSnapshot make_snapshot(const Game& game) {
+	RenderSnapshot snap;
+	snap.score = game.totalScore;
+
+	for (int row = 0; row < 12; ++row) {
+		for (int col = 0; col < 6; ++col) {
+			snap.grid[row][col] = game.board.grid[row][col];
+		}
+	}
+	return snap;
+}
 
 int main() {
 
 	Game game = Game();
+	Visualiser visualiser = Visualiser();
+
 	RandomStrategy RS = RandomStrategy();
-	//Visualisator vs = Visualisator();
-
-
-	game.board.Print();
 	game.ChangeStrategy(&RS);
 
+	RenderSnapshot snap = make_snapshot(game);
 
 	while (1) {
 
 		system("cls");
 		game.Update();
+		visualiser.DrawGame(snap);
+
 		//TEMP
 		std::cout << "--[BOARD]--"<< std::endl;
 		game.board.Print();
@@ -29,12 +43,6 @@ int main() {
 		std::cout << "BLOCK X: " << game.currentBlock.rowOffset << " BLOCK Y: " << game.currentBlock.columnOffset << std::endl;
 		//std::cout << "CURRENT RAMP: " << std::endl;
 		//game.board.TempPrintRamp();
-
-		// PLAYER INPUT
-		// Each loop the strategy is only asked for one action at a time, move left/right, rotate, etc.
-		// It will be in some kind of ASK-FOR-INPUT state till the MOVE-DOWN command is executed
-		// Since it moves the block "real-time" it should help with human inputs and display
-		// Then at the end the whole move can be calculated as a difference between starting and final state
 
 		if (game.gameOver) break;
 		Sleep(200);
