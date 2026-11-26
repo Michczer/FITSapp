@@ -6,6 +6,10 @@
 
 RenderSnapshot make_snapshot(const Game& game) {
 	RenderSnapshot snap;
+	snap.currentBlockTiles = game.currentBlock.tiles;
+	snap.currentBlockColumnOffset = game.currentBlock.columnOffset;
+	snap.currentBlockRowOffset = game.currentBlock.rowOffset;
+
 	snap.score = game.totalScore;
 
 	for (int row = 0; row < 12; ++row) {
