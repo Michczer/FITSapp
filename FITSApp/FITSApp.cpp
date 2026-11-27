@@ -13,7 +13,6 @@ RenderSnapshot make_snapshot(const Game& game) {
 	snap.TotalScore = game.totalScore;
 	snap.RoundScore = game.roundScore;
 	snap.round = game.roundCounter;
-	snap.blocksLeft = game.
 
 	for (int row = 0; row < 12; ++row) {
 		for (int col = 0; col < 6; ++col) {
