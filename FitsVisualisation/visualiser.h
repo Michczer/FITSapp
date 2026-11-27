@@ -7,10 +7,12 @@ public:
 	Visualiser();
 	~Visualiser();
 	void DrawGame(RenderSnapshot snap);
+	bool ShouldClose();
 	RenderSnapshot snapshot;
 private:
 	void DrawGrid();
 	void DrawGridShapes();
 	void DrawGridBlocks();
 	void DrawActiveBlock();
+	void DrawUI();
 };

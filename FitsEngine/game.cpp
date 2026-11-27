@@ -11,6 +11,7 @@ Game::Game()
 	roundCounter = 0;
 	failedAttemps = 0;
 	totalScore = 0;
+	roundScore = 0;
 
 	r1 = RoundOneRamp();
 	r2 = RoundTwoRamp();
@@ -95,6 +96,8 @@ void Game::Update()
 		currentStrategy->GetNextMove(*this);
 
 		ProcessMove(currentStrategy->lastMoveCommand);
+
+		roundScore = board.CalculateScore();
 
 		if (currentStrategy->lastMoveCommand == MoveCommand::Discard) {
 			if (blocks.size() == 0) {

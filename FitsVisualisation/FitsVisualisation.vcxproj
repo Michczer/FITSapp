@@ -147,6 +147,7 @@
     <ClInclude Include="visualiser.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="blockcolors.cpp" />
     <ClCompile Include="visualiser.cpp" />
   </ItemGroup>
   <ItemGroup>

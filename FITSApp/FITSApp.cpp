@@ -10,7 +10,10 @@ RenderSnapshot make_snapshot(const Game& game) {
 	snap.currentBlockColumnOffset = game.currentBlock.columnOffset;
 	snap.currentBlockRowOffset = game.currentBlock.rowOffset;
 
-	snap.score = game.totalScore;
+	snap.TotalScore = game.totalScore;
+	snap.RoundScore = game.roundScore;
+	snap.round = game.roundCounter;
+	snap.blocksLeft = game.
 
 	for (int row = 0; row < 12; ++row) {
 		for (int col = 0; col < 6; ++col) {
@@ -30,7 +33,7 @@ int main() {
 
 	RenderSnapshot snap = make_snapshot(game);
 
-	while (1) {
+	while (!visualiser.ShouldClose()) {
 
 		system("cls");
 		game.Update();

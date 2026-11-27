@@ -11,5 +11,9 @@ struct RenderSnapshot {
     int currentBlockColumnOffset = 0;
     int currentBlockRowOffset = 0;
    
-    int score = 0;
+    int TotalScore = 0;
+    int RoundScore = 0;
+
+    int round = 0;
+    int blocksLeft = 0;
 };

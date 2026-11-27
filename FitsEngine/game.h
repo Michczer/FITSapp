@@ -22,6 +22,7 @@ public:
 	int roundCounter;
 	int failedAttemps;
 	int totalScore;
+	int roundScore;
 	PlayerStrategy* currentStrategy;
 	Block currentBlock;
 	
