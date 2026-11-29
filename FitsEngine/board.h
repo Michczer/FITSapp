@@ -15,8 +15,8 @@ public:
 	int grid[16][6];
 
 	void TempPrintRamp();
+	Ramp* ramp;
 private:
 	int numRows;
 	int numCols;
-	Ramp* ramp;
 };

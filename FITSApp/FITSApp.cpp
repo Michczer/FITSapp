@@ -10,13 +10,15 @@ RenderSnapshot make_snapshot(const Game& game) {
 	snap.currentBlockColumnOffset = game.currentBlock.columnOffset;
 	snap.currentBlockRowOffset = game.currentBlock.rowOffset;
 
-	snap.TotalScore = game.totalScore;
-	snap.RoundScore = game.roundScore;
+	snap.totalScore = game.totalScore;
+	snap.roundScore = game.roundScore;
 	snap.round = game.roundCounter;
+	snap.blocksLeft = game.currentBlockCount;
 
 	for (int row = 0; row < 12; ++row) {
 		for (int col = 0; col < 6; ++col) {
 			snap.grid[row][col] = game.board.grid[row+4][col];
+			snap.ramp_grid[row][col] = game.board.ramp->grid[row][col];
 		}
 	}
 	return snap;
@@ -34,24 +36,13 @@ int main() {
 
 	while (!visualiser.ShouldClose()) {
 
-		system("cls");
+		
 		game.Update();
+		game.DebugPrint();
 		snap = make_snapshot(game);
 		visualiser.DrawGame(snap);
 
-		//TEMP
-		std::cout << "--[BOARD]--"<< std::endl;
-		game.board.Print();
-		std::cout << "CURRENT ROUND: " << game.roundCounter + 1 << std::endl;
-		std::cout << "BLOCKS LEFT: " << game.blocksLeft() << std::endl;
-		std::cout << "CURRENT SCORE: " << game.board.CalculateScore() << std::endl;
-		std::cout << "FAILED ATTEMPS: " << game.failedAttemps << std::endl;
-		std::cout << "LAST MOVE: " << std::endl;
-		std::cout << "BLOCK X: " << game.currentBlock.rowOffset << " BLOCK Y: " << game.currentBlock.columnOffset << std::endl;
-		//std::cout << "CURRENT RAMP: " << std::endl;
-		//game.board.TempPrintRamp();
-
 		if (game.gameOver) break;
-		Sleep(200);
+		Sleep(50);
 	}
 }

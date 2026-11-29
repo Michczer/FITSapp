@@ -16,6 +16,7 @@ public:
 	void Update();
 	void StartNewGame();
 	void StartNextRound();
+	void DebugPrint();
 	int blocksLeft();
 	Board board;
 	bool gameOver; // TBD
@@ -23,6 +24,7 @@ public:
 	int failedAttemps;
 	int totalScore;
 	int roundScore;
+	int currentBlockCount;
 	PlayerStrategy* currentStrategy;
 	Block currentBlock;
 	

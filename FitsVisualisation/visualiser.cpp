@@ -54,6 +54,23 @@ void Visualiser::DrawGrid()
 
 void Visualiser::DrawGridShapes()
 {
+
+    Color shapeColors[5] = { RED, GREEN, YELLOW, BLUE, PURPLE };
+    int cellSize = 32;
+    for (int row = 0; row < snapshot.grid_height; row++) {
+        for (int column = 0; column < snapshot.grid_width; column++) {
+            int cellValue = snapshot.ramp_grid[row][column];
+
+            if (cellValue != 0) {
+                if (snapshot.round == 3) {
+                    DrawEllipse(column * cellSize + 1 + cellSize / 2, (row + 4) * cellSize + 1 + cellSize / 2, 8, 8, shapeColors[cellValue]);
+                }
+                else {
+                    DrawText(TextFormat("%d", cellValue), column * cellSize + 16, (row + 4) * cellSize + 16, 16, RAYWHITE);
+                }
+            }
+        }
+    }
 }
 
 void Visualiser::DrawGridBlocks()
@@ -85,8 +102,9 @@ void Visualiser::DrawActiveBlock()
 void Visualiser::DrawUI()
 {
     DrawText(TextFormat("Round: %d", snapshot.round+1), 216, 44, 24, RAYWHITE);
-    DrawText(TextFormat("Score: %d", snapshot.RoundScore), 216, 84, 24, RAYWHITE);
-    DrawText(TextFormat("Total: %d", snapshot.TotalScore), 216, 124, 24, RAYWHITE);
+    DrawText(TextFormat("Score: %d", snapshot.roundScore), 216, 84, 24, RAYWHITE);
+    DrawText(TextFormat("Total: %d", snapshot.totalScore), 216, 124, 24, RAYWHITE);
+    DrawText(TextFormat("Blocks: %d", snapshot.blocksLeft), 216, 164, 24, RAYWHITE);
 }
 
 //Some draw rect function for drawing squares belonging to blocks

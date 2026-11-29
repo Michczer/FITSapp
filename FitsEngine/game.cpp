@@ -12,6 +12,7 @@ Game::Game()
 	failedAttemps = 0;
 	totalScore = 0;
 	roundScore = 0;
+	currentBlockCount = 0;
 
 	r1 = RoundOneRamp();
 	r2 = RoundTwoRamp();
@@ -93,6 +94,8 @@ void Game::Update()
 		//currentStrategy->GetNextMove(*this);
 		//ProcessMove();
 		
+		currentBlockCount = blocksLeft();
+
 		currentStrategy->GetNextMove(*this);
 
 		ProcessMove(currentStrategy->lastMoveCommand);
@@ -138,6 +141,19 @@ void Game::StartNextRound()
 		board.InsertRamp(ramps[roundCounter]);
 		ChangeState(GameState::Playing);
 	}
+}
+
+void Game::DebugPrint()
+{
+	system("cls");
+	std::cout << "--[BOARD]--" << std::endl;
+	board.Print();
+	std::cout << "CURRENT ROUND: " << roundCounter + 1 << std::endl;
+	std::cout << "BLOCKS LEFT: " << blocksLeft() << std::endl;
+	std::cout << "CURRENT SCORE: " << board.CalculateScore() << std::endl;
+	std::cout << "FAILED ATTEMPS: " << failedAttemps << std::endl;
+	std::cout << "LAST MOVE: " << std::endl;
+	std::cout << "BLOCK X: " << currentBlock.rowOffset << " BLOCK Y: " << currentBlock.columnOffset << std::endl;
 }
 
 int Game::blocksLeft()
