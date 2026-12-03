@@ -14,5 +14,6 @@ enum class MoveCommand {
     //FlipVertically,
     FlipHorizontally,
     MoveDown,
-    Discard
+    Discard,
+    Wait
 };

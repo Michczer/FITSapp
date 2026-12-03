@@ -9,11 +9,9 @@ PlayerStrategy::PlayerStrategy()
     lastMoveCommand = MC;
 };
 
-MoveCommand PlayerStrategy::GetNextMove(Game game)
+MoveCommand PlayerStrategy::GetNextMove(EventType event)
 {
-
     MoveCommand MC = MoveCommand::MoveDown;
-
     lastMoveCommand = MC;
     return lastMoveCommand;
 }

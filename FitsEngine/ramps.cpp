@@ -32,7 +32,7 @@ int RoundOneRamp::CalculateScore(int grid[][6])
 bool RoundOneRamp::IsRowFull(int grid[][6], int row)
 {
     for (int column = 0; column < numCols; column++) {
-        if (grid[row][column] == 0) {
+        if (grid[row+4][column] == 0) {
             return false;
         }
     }

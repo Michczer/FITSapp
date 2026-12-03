@@ -1,18 +1,23 @@
 #pragma once
 #include "game.h"
-#include "RenderSnapshot.h"
+#include "enginesnapshot.h"
+#include "eventqueue.h"
+#include "screenstate.h"
+
 
 class Visualiser {
 public:
 	Visualiser();
 	~Visualiser();
-	void DrawGame(RenderSnapshot snap);
+	void Visualise(EventQueue& queue, ScreenState screen, EngineSnapshot snap);
 	bool ShouldClose();
-	RenderSnapshot snapshot;
+	EngineSnapshot snapshot;
 private:
-	void DrawGrid();
-	void DrawGridShapes();
-	void DrawGridBlocks();
-	void DrawActiveBlock();
-	void DrawUI();
+	void DrawMainMenu(EventQueue& queue);
+	void DrawGameplay(EventQueue& queue);
+	void DrawGrid(int offsetX, int offsetY);
+	void DrawGridShapes(int offsetX, int offsetY);
+	void DrawGridBlocks(int offsetX, int offsetY);
+	void DrawActiveBlock(int offsetX, int offsetY);
+	void DrawUI(int offsetX, int offsetY);
 };

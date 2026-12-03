@@ -1,28 +1,16 @@
 #include <iostream>
 #include <Windows.h>
+//Multithreading
+#include <atomic>
+#include <chrono>
+#include <thread>
+
 #include "game.h"
 #include "visualiser.h"
-#include "randomstrategy.cpp"
-
-RenderSnapshot make_snapshot(const Game& game) {
-	RenderSnapshot snap;
-	snap.currentBlockTiles = game.currentBlock.tiles;
-	snap.currentBlockColumnOffset = game.currentBlock.columnOffset;
-	snap.currentBlockRowOffset = game.currentBlock.rowOffset;
-
-	snap.totalScore = game.totalScore;
-	snap.roundScore = game.roundScore;
-	snap.round = game.roundCounter;
-	snap.blocksLeft = game.currentBlockCount;
-
-	for (int row = 0; row < 12; ++row) {
-		for (int col = 0; col < 6; ++col) {
-			snap.grid[row][col] = game.board.grid[row+4][col];
-			snap.ramp_grid[row][col] = game.board.ramp->grid[row][col];
-		}
-	}
-	return snap;
-}
+#include "eventqueue.h"
+#include "randomstrategy.h"
+#include "humanstrategy.h"
+#include "screenstate.h"
 
 int main() {
 
@@ -30,19 +18,81 @@ int main() {
 	Visualiser visualiser = Visualiser();
 
 	RandomStrategy RS = RandomStrategy();
-	game.ChangeStrategy(&RS);
+	HumanStrategy HS = HumanStrategy();
+	game.SetStrategy(&HS);
 
-	RenderSnapshot snap = make_snapshot(game);
+	//RenderSnapshot snap = make_snapshot(game);
+	EngineSnapshot snap = game.GetSnapshot();
 
+	//Kolejki działań
+	EventQueue uiToAppQueue;
+	EventQueue appToEngineQueue;
+
+	std::atomic<ScreenState> screen{ ScreenState::MainMenu };
+	std::atomic<bool> running{ true };
+
+	// Osobny wątek z grą
+	std::thread gameThread([&]() {
+		while (running.load(std::memory_order_acquire)) {
+
+			auto engineEvents = appToEngineQueue.drain();
+
+			if (screen.load(std::memory_order_acquire) == ScreenState::Playing) {
+				game.ApplyEvents(engineEvents);
+				game.Update();
+				//game.DebugPrint();
+			}
+
+			std::this_thread::sleep_for(std::chrono::milliseconds(50));
+		}
+	});
+
+	//Główny wątek z wizualizacją
 	while (!visualiser.ShouldClose()) {
+		EngineSnapshot snapshot = game.GetSnapshot();
+		visualiser.Visualise(uiToAppQueue, screen.load(std::memory_order_acquire), snapshot);
 
-		
-		game.Update();
-		game.DebugPrint();
-		snap = make_snapshot(game);
-		visualiser.DrawGame(snap);
+		for (const auto& ev : uiToAppQueue.drain()) { //Wykonanie działań i przekazanie ich dalej
+			switch (ev.type) {
+			case EventType::StartGame:
+				game.StartNewGame();
+				screen.store(ScreenState::Playing, std::memory_order_release);
+				break;
 
-		if (game.gameOver) break;
-		Sleep(50);
+			case EventType::ReturnToMenu:
+				screen.store(ScreenState::MainMenu, std::memory_order_release);
+				break;
+
+			case EventType::QuitApp:
+				running.store(false, std::memory_order_release);
+				break;
+
+			case EventType::TogglePause:
+				game.TogglePaused();
+				break;
+			case EventType::MoveLeft:
+			case EventType::MoveRight:
+			case EventType::RotateLeft:
+			case EventType::RotateRight:
+			case EventType::FlipHorizontal:
+			case EventType::FlipVertical:
+			case EventType::Accept:
+			case EventType::MoveDown:
+				if (screen.load(std::memory_order_acquire) == ScreenState::Playing) {
+					appToEngineQueue.push(ev);
+				}
+				break;
+			}
+		}
+
+		if (!running.load(std::memory_order_acquire)) {
+			break;
+		}
+	}
+
+	// Zamknięcie wątków
+	running.store(false, std::memory_order_release);
+	if (gameThread.joinable()) {
+		gameThread.join();
 	}
 }

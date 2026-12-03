@@ -18,9 +18,6 @@
     <ClInclude Include="visualiser.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="RenderSnapshot.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="visualiser.cpp">

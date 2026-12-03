@@ -7,7 +7,7 @@ RandomStrategy::RandomStrategy()
     lastMoveCommand = MoveCommand(rand() % 6);
 }
 
-MoveCommand RandomStrategy::GetNextMove(Game game)
+MoveCommand RandomStrategy::GetNextMove(EventType event)
 {
     //Left, Right, Flip V, Flip H, Down, Discard
     MoveCommand MC = MoveCommand(rand() % 6);

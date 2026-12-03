@@ -23,6 +23,7 @@ Game::Game()
 	board.InsertRamp(ramps[roundCounter]);
 }
 
+
 Block Game::GetRandomBlock()
 {
 	int randomIndex = rand() % blocks.size();
@@ -49,7 +50,7 @@ std::vector<Block> Game::GetStartingBlocks()
 	return { Block1(), Block10(), Block13(), Block16() };
 }
 
-void Game::ChangeStrategy(PlayerStrategy* strategy)
+void Game::SetStrategy(PlayerStrategy* strategy)
 {
 	currentStrategy = strategy;
 }
@@ -79,7 +80,10 @@ void Game::ChangeState(GameState nextState)
 
 void Game::Update()
 {
+	//std::lock_guard<std::mutex> lock(stateMtx_);
+
 	if (!currentStrategy) return;
+	if (isPaused) return;
 
 	switch (currentState) {
 	case GameState::MainMenu:
@@ -89,20 +93,24 @@ void Game::Update()
 	case GameState::Paused:
 		break;
 	case GameState::Playing:
-		//Pobieramy ruch od gracza/strategii/kontrolera
-		//Wykonujemy podany ruch
-		//currentStrategy->GetNextMove(*this);
-		//ProcessMove();
-		
-		currentBlockCount = blocksLeft();
+		currentBlockCount = blocks.size();
 
-		currentStrategy->GetNextMove(*this);
+		MoveCommand nextMove = MoveCommand::Wait;
 
-		ProcessMove(currentStrategy->lastMoveCommand);
+		if (!currentInputEvents.empty()) {
+			nextMove = currentStrategy->GetNextMove(currentInputEvents.front().type);
+			
+		}
+		else {
+			nextMove = currentStrategy->GetNextMove(EventType::Wait);
+		}
+
+		ProcessMove(nextMove);
+
 
 		roundScore = board.CalculateScore();
 
-		if (currentStrategy->lastMoveCommand == MoveCommand::Discard) {
+		if (nextMove == MoveCommand::Discard) {
 			if (blocks.size() == 0) {
 				ChangeState(GameState::Transition);
 				break;
@@ -149,18 +157,59 @@ void Game::DebugPrint()
 	std::cout << "--[BOARD]--" << std::endl;
 	board.Print();
 	std::cout << "CURRENT ROUND: " << roundCounter + 1 << std::endl;
-	std::cout << "BLOCKS LEFT: " << blocksLeft() << std::endl;
+	std::cout << "BLOCKS LEFT: " << currentBlockCount << std::endl;
 	std::cout << "CURRENT SCORE: " << board.CalculateScore() << std::endl;
 	std::cout << "FAILED ATTEMPS: " << failedAttemps << std::endl;
 	std::cout << "LAST MOVE: " << std::endl;
 	std::cout << "BLOCK X: " << currentBlock.rowOffset << " BLOCK Y: " << currentBlock.columnOffset << std::endl;
 }
 
-int Game::blocksLeft()
+void Game::SetPaused(bool pause)
 {
-	return blocks.size();
+	isPaused = pause;
 }
 
+void Game::TogglePaused()
+{
+	isPaused = !isPaused;
+}
+
+void Game::ApplyEvents(std::vector<Event> events)
+{
+	currentInputEvents = events;
+}
+
+EngineSnapshot Game::GetSnapshot() const
+{
+	std::lock_guard<std::mutex> lock(stateMtx_);
+	return BuildSnapshotLocked();
+}
+
+EngineSnapshot Game::BuildSnapshotLocked() const
+{
+	EngineSnapshot snap;
+
+	snap.currentBlockTiles.clear();
+	for (Position item : currentBlock.tiles) {
+		snap.currentBlockTiles.push_back(BlockSquarePosition{ item.row,item.column });
+	}
+
+	snap.currentBlockColumnOffset = currentBlock.columnOffset;
+	snap.currentBlockRowOffset = currentBlock.rowOffset;
+
+	snap.totalScore = totalScore;
+	snap.roundScore = roundScore;
+	snap.round = roundCounter;
+	snap.blocksLeft = currentBlockCount;
+
+	for (int row = 0; row < 12; ++row) {
+		for (int col = 0; col < 6; ++col) {
+			snap.grid[row][col] = board.grid[row + 4][col];
+			snap.ramp_grid[row][col] = board.ramp->grid[row][col];
+		}
+	}
+	return snap;
+}
 
 void Game::ProcessMove(MoveCommand mc)
 {
@@ -203,10 +252,7 @@ void Game::MoveBlockRight()
 }
 
 
-// Powinienem zrobić coś w stylu przeniesienie bloku na dół, sprawdzenie czy ruch jest poprawny, i jak nie to cofnięcie
-// Pewnie jakaś reset block metoda
-// Jak nie ma żadnych poprawnych ruchów to skipujemy
-// Zakończneie MoveBlockDown bez zlockowania kafelka powinno przejść do wyboru nastepnego ruchu
+
 void Game::MoveBlockDown() {
 	if (gameOver) return;
 	while (1) {
@@ -254,6 +300,12 @@ void Game::RotateBlock()
 	currentBlock.Rotate();
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.UndoRotation();
 }
+
+void Game::RotateBlockLeft()
+{
+
+}
+
 
 void Game::LockBlock()
 {

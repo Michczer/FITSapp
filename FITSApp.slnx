@@ -3,6 +3,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="common/common.vcxproj" Id="86ef21cf-8019-47ba-ac17-9027b390b770" />
   <Project Path="FitsAnalysis/FitsAnalysis.vcxproj" Id="9968258a-e80f-4959-855e-6e1807145dcf" />
   <Project Path="FITSApp/FITSApp.vcxproj" Id="ea4b7375-4e42-4e4b-a5b3-cc4c4c6fa180" />
   <Project Path="FitsEngine/FitsEngine.vcxproj" Id="a609b4a3-7d30-4780-8aa5-f9269bdb9135" />

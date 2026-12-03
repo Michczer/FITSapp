@@ -77,7 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation;$(SolutionDir)common</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -96,7 +96,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation;$(SolutionDir)common</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -113,7 +113,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation;$(SolutionDir)common</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -132,7 +132,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)FitsEngine;$(SolutionDir)FitsVisualisation;$(SolutionDir)common</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -149,6 +149,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\common\common.vcxproj">
+      <Project>{86ef21cf-8019-47ba-ac17-9027b390b770}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\FitsEngine\FitsEngine.vcxproj">
       <Project>{a609b4a3-7d30-4780-8aa5-f9269bdb9135}</Project>
     </ProjectReference>
