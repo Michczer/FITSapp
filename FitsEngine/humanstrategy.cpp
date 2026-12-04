@@ -13,7 +13,7 @@ MoveCommand HumanStrategy::GetNextMove(EventType event)
 
     switch (event) {
     case EventType::Accept:
-        return MoveCommand::Discard;
+        return MoveCommand::MoveDown;
         break;
     case EventType::MoveLeft:
         return MoveCommand::MoveLeft;
@@ -24,11 +24,17 @@ MoveCommand HumanStrategy::GetNextMove(EventType event)
     case EventType::RotateLeft:
         return MoveCommand::RotateClockwise;
         break;
+    case EventType::RotateRight:
+        return MoveCommand::RotateCounterClockwise;
+        break;
     case EventType::FlipHorizontal:
         return MoveCommand::FlipHorizontally;
         break;
-    case EventType::MoveDown:
-        return MoveCommand::MoveDown;
+    case EventType::FlipVertical:
+        return MoveCommand::FlipVertically;
+        break;
+    case EventType::Discard:
+        return MoveCommand::Discard;
         break;
     }
     return MoveCommand::Wait;

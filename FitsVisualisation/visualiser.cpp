@@ -61,7 +61,7 @@ void Visualiser::DrawGameplay(EventQueue& queue)
     DrawUI(400, 200);
 
 
-    if (IsKeyPressed(KEY_SPACE)) { // Odrzuć / Akceptuj
+    if (IsKeyPressed(KEY_SPACE)) { //Akceptuj / Przesunięcie w dół?
         queue.push({ EventType::Accept });
     }
     if (IsKeyPressed(KEY_P)) { //Pauza
@@ -88,8 +88,8 @@ void Visualiser::DrawGameplay(EventQueue& queue)
     if (IsKeyPressed(KEY_S)) { //Przewrót w pionie
         queue.push({ EventType::FlipVertical });
     }
-    if (IsKeyPressed(KEY_C)) { //Przesunięcie w dół?
-        queue.push({ EventType::MoveDown });
+    if (IsKeyPressed(KEY_F)) { // Odrzuć blok
+        queue.push({ EventType::Discard });
     }
 }
 
@@ -162,5 +162,3 @@ void Visualiser::DrawUI(int offsetX, int offsetY)
     DrawText(TextFormat("Total: %d", snapshot.totalScore), offsetX, 80 + offsetY, 24, BLACK);
     DrawText(TextFormat("Blocks: %d", snapshot.blocksLeft), offsetX, 120 + offsetY, 24, BLACK);
 }
-
-//Some draw rect function for drawing squares belonging to blocks

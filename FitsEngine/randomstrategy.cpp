@@ -10,7 +10,7 @@ RandomStrategy::RandomStrategy()
 MoveCommand RandomStrategy::GetNextMove(EventType event)
 {
     //Left, Right, Flip V, Flip H, Down, Discard
-    MoveCommand MC = MoveCommand(rand() % 6);
+    MoveCommand MC = MoveCommand(rand() % 9);
 
     lastMoveCommand = MC;
 

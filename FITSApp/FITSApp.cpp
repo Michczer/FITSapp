@@ -19,7 +19,7 @@ int main() {
 
 	RandomStrategy RS = RandomStrategy();
 	HumanStrategy HS = HumanStrategy();
-	game.SetStrategy(&HS);
+	game.SetStrategy(&RS);
 
 	//RenderSnapshot snap = make_snapshot(game);
 	EngineSnapshot snap = game.GetSnapshot();
@@ -40,7 +40,7 @@ int main() {
 			if (screen.load(std::memory_order_acquire) == ScreenState::Playing) {
 				game.ApplyEvents(engineEvents);
 				game.Update();
-				//game.DebugPrint();
+				game.DebugPrint();
 			}
 
 			std::this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -77,7 +77,7 @@ int main() {
 			case EventType::FlipHorizontal:
 			case EventType::FlipVertical:
 			case EventType::Accept:
-			case EventType::MoveDown:
+			case EventType::Discard:
 				if (screen.load(std::memory_order_acquire) == ScreenState::Playing) {
 					appToEngineQueue.push(ev);
 				}

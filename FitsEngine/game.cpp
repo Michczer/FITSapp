@@ -213,7 +213,6 @@ EngineSnapshot Game::BuildSnapshotLocked() const
 
 void Game::ProcessMove(MoveCommand mc)
 {
-	//Left, Right, Rotate Clockwise, Flip V, Down, Discard
 
  	switch (mc) {
 	case MoveCommand::MoveLeft:
@@ -225,8 +224,14 @@ void Game::ProcessMove(MoveCommand mc)
 	case MoveCommand::RotateClockwise:
 		RotateBlock();
 		break;
+	case MoveCommand::RotateCounterClockwise:
+		RotateBlock(); // Popraw
+		break;
 	case MoveCommand::FlipHorizontally:
 		currentBlock.FlipHorizontally();
+		break;
+	case MoveCommand::FlipVertically:
+		currentBlock.FlipVertically();
 		break;
 	case MoveCommand::MoveDown:
 		MoveBlockDown();

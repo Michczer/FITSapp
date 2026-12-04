@@ -7,7 +7,7 @@ public:
 	int GetCellValue(int x, int y);
 	virtual int CalculateScore(int grid[][6]);
 	int id;
-	int grid[12][6]; //Moved to public temporarily for testing
+	int grid[12][6];
 private:
 
 protected:

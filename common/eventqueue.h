@@ -14,8 +14,8 @@ enum class EventType {
     RotateRight,
     FlipHorizontal,
     FlipVertical,
-    MoveDown,
     Accept,
+    Discard,
     TogglePause,
     Wait
 };
