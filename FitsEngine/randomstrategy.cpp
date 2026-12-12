@@ -1,5 +1,5 @@
 #include "randomstrategy.h"
-#include "game.h"
+#include "engine.h"
 #include <time.h>  
 
 RandomStrategy::RandomStrategy()

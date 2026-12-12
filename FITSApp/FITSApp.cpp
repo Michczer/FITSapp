@@ -5,7 +5,7 @@
 #include <chrono>
 #include <thread>
 
-#include "game.h"
+#include "engine.h"
 #include "visualiser.h"
 #include "eventqueue.h"
 #include "randomstrategy.h"
@@ -14,15 +14,15 @@
 
 int main() {
 
-	Game game = Game();
+	Engine engine = Engine();
 	Visualiser visualiser = Visualiser();
 
 	RandomStrategy RS = RandomStrategy();
 	HumanStrategy HS = HumanStrategy();
-	game.SetStrategy(&RS);
+	engine.SetStrategy(&RS);
 
 	//RenderSnapshot snap = make_snapshot(game);
-	EngineSnapshot snap = game.GetSnapshot();
+	EngineSnapshot snap = engine.GetSnapshot();
 
 	//Kolejki działań
 	EventQueue uiToAppQueue;
@@ -38,9 +38,9 @@ int main() {
 			auto engineEvents = appToEngineQueue.drain();
 
 			if (screen.load(std::memory_order_acquire) == ScreenState::Playing) {
-				game.ApplyEvents(engineEvents);
-				game.Update();
-				game.DebugPrint();
+				engine.ApplyEvents(engineEvents);
+				engine.Update();
+				engine.DebugPrint();
 			}
 
 			std::this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -49,13 +49,13 @@ int main() {
 
 	//Główny wątek z wizualizacją
 	while (!visualiser.ShouldClose()) {
-		EngineSnapshot snapshot = game.GetSnapshot();
+		EngineSnapshot snapshot = engine.GetSnapshot();
 		visualiser.Visualise(uiToAppQueue, screen.load(std::memory_order_acquire), snapshot);
 
 		for (const auto& ev : uiToAppQueue.drain()) { //Wykonanie działań i przekazanie ich dalej
 			switch (ev.type) {
 			case EventType::StartGame:
-				game.StartNewGame();
+				engine.StartNewGame();
 				screen.store(ScreenState::Playing, std::memory_order_release);
 				break;
 
@@ -68,7 +68,7 @@ int main() {
 				break;
 
 			case EventType::TogglePause:
-				game.TogglePaused();
+				engine.TogglePaused();
 				break;
 			case EventType::MoveLeft:
 			case EventType::MoveRight:

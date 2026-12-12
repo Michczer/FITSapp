@@ -1,5 +1,5 @@
 #include "humanstrategy.h"
-#include "game.h"
+#include "engine.h"
  
 
 HumanStrategy::HumanStrategy()

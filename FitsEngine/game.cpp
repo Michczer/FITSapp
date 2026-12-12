@@ -1,28 +1,63 @@
 #include "game.h"
-#include <iostream>
 
 Game::Game()
 {
 	board = Board();
+
 	blocks = GetAllBlocks();
 	startingBlocks = GetStartingBlocks();
 	currentBlock = GetStartingBlock();
-	currentState = GameState::Playing;
-	roundCounter = 0;
+
+	round = 0;
 	failedAttemps = 0;
-	totalScore = 0;
-	roundScore = 0;
+	score = 0;
 	currentBlockCount = 0;
-
-	r1 = RoundOneRamp();
-	r2 = RoundTwoRamp();
-	r3 = RoundThreeRamp();
-	r4 = RoundFourRamp();
-	ramps = { &r1, &r2, &r3, &r4 };
-
-	board.InsertRamp(ramps[roundCounter]);
 }
 
+Game::~Game()
+{
+}
+
+void Game::ProcessMove(MoveCommand mc)
+{
+	switch (mc) {
+	case MoveCommand::MoveLeft:
+		MoveBlockLeft();
+		break;
+	case MoveCommand::MoveRight:
+		MoveBlockRight();
+		break;
+	case MoveCommand::RotateClockwise:
+		RotateBlockRight();
+		break;
+	case MoveCommand::RotateCounterClockwise:
+		RotateBlockLeft(); // Popraw
+		break;
+	case MoveCommand::FlipHorizontally:
+		FlipBlockHorizontally();
+		break;
+	case MoveCommand::FlipVertically:
+		FlipBlockVertically();
+		break;
+	case MoveCommand::MoveDown:
+		MoveBlockDown();
+		break;
+	case MoveCommand::Discard:
+		bool discard = true; // Wtedy w następnym kroku gra patrzy czy discard i ustawia go na false?
+		break;
+	}
+}
+
+void Game::Reset()
+{
+	board.Initialize();
+	blocks = GetAllBlocks();
+	currentBlock = GetStartingBlock();
+}
+
+void Game::SetRamp() //Ustawia wkładkę w board
+{
+}
 
 Block Game::GetRandomBlock()
 {
@@ -50,216 +85,20 @@ std::vector<Block> Game::GetStartingBlocks()
 	return { Block1(), Block10(), Block13(), Block16() };
 }
 
-void Game::SetStrategy(PlayerStrategy* strategy)
-{
-	currentStrategy = strategy;
-}
-
-void Game::ChangeState(GameState nextState)
-{
-	currentState = nextState;
-
-	switch (currentState) {
-	case GameState::Transition:
-		totalScore += board.CalculateScore();
-		StartNextRound();
-		break;
-	case GameState::MainMenu:
-		break;
-	case GameState::GameOver:
-		roundCounter = 0;
-		ChangeState(GameState::Playing);
-		gameOver = true;
-		break;
-	case GameState::Paused:
-		break;
-	case GameState::Playing:
-		break;
-	}
-}
-
-void Game::Update()
-{
-	//std::lock_guard<std::mutex> lock(stateMtx_);
-
-	if (!currentStrategy) return;
-	if (isPaused) return;
-
-	switch (currentState) {
-	case GameState::MainMenu:
-		break;
-	case GameState::GameOver:
-		break;
-	case GameState::Paused:
-		break;
-	case GameState::Playing:
-		currentBlockCount = blocks.size();
-
-		MoveCommand nextMove = MoveCommand::Wait;
-
-		if (!currentInputEvents.empty()) {
-			nextMove = currentStrategy->GetNextMove(currentInputEvents.front().type);
-			
-		}
-		else {
-			nextMove = currentStrategy->GetNextMove(EventType::Wait);
-		}
-
-		ProcessMove(nextMove);
-
-
-		roundScore = board.CalculateScore();
-
-		if (nextMove == MoveCommand::Discard) {
-			if (blocks.size() == 0) {
-				ChangeState(GameState::Transition);
-				break;
-			}
-			currentBlock = GetRandomBlock();
-			break;
-		}
-		break;
-	}
-
-}
-
-void Game::StartNewGame()
-{
-	Reset();
-	currentBlock = GetStartingBlock();
-	roundCounter = 0;
-	totalScore = 0;
-	failedAttemps = 0;
-	board.InsertRamp(ramps[roundCounter]);
-	ChangeState(GameState::Playing);
-}
-
-void Game::StartNextRound()
-{
-	roundCounter += 1;
-
-	if (roundCounter > 3)
-	{
-		//ChangeState(GameState::GameOver);
-		StartNewGame();
-	}
-	else if (currentStrategy->ContinueToNextRound())
-	{
-		Reset();
-		board.InsertRamp(ramps[roundCounter]);
-		ChangeState(GameState::Playing);
-	}
-}
-
-void Game::DebugPrint()
-{
-	system("cls");
-	std::cout << "--[BOARD]--" << std::endl;
-	board.Print();
-	std::cout << "CURRENT ROUND: " << roundCounter + 1 << std::endl;
-	std::cout << "BLOCKS LEFT: " << currentBlockCount << std::endl;
-	std::cout << "CURRENT SCORE: " << board.CalculateScore() << std::endl;
-	std::cout << "FAILED ATTEMPS: " << failedAttemps << std::endl;
-	std::cout << "LAST MOVE: " << std::endl;
-	std::cout << "BLOCK X: " << currentBlock.rowOffset << " BLOCK Y: " << currentBlock.columnOffset << std::endl;
-}
-
-void Game::SetPaused(bool pause)
-{
-	isPaused = pause;
-}
-
-void Game::TogglePaused()
-{
-	isPaused = !isPaused;
-}
-
-void Game::ApplyEvents(std::vector<Event> events)
-{
-	currentInputEvents = events;
-}
-
-EngineSnapshot Game::GetSnapshot() const
-{
-	std::lock_guard<std::mutex> lock(stateMtx_);
-	return BuildSnapshotLocked();
-}
-
-EngineSnapshot Game::BuildSnapshotLocked() const
-{
-	EngineSnapshot snap;
-
-	snap.currentBlockTiles.clear();
-	for (Position item : currentBlock.tiles) {
-		snap.currentBlockTiles.push_back(BlockSquarePosition{ item.row,item.column });
-	}
-
-	snap.currentBlockColumnOffset = currentBlock.columnOffset;
-	snap.currentBlockRowOffset = currentBlock.rowOffset;
-
-	snap.totalScore = totalScore;
-	snap.roundScore = roundScore;
-	snap.round = roundCounter;
-	snap.blocksLeft = currentBlockCount;
-
-	for (int row = 0; row < 12; ++row) {
-		for (int col = 0; col < 6; ++col) {
-			snap.grid[row][col] = board.grid[row + 4][col];
-			snap.ramp_grid[row][col] = board.ramp->grid[row][col];
-		}
-	}
-	return snap;
-}
-
-void Game::ProcessMove(MoveCommand mc)
-{
-
- 	switch (mc) {
-	case MoveCommand::MoveLeft:
-		MoveBlockLeft();
-		break;
-	case MoveCommand::MoveRight:
-		MoveBlockRight();
-		break;
-	case MoveCommand::RotateClockwise:
-		RotateBlock();
-		break;
-	case MoveCommand::RotateCounterClockwise:
-		RotateBlock(); // Popraw
-		break;
-	case MoveCommand::FlipHorizontally:
-		currentBlock.FlipHorizontally();
-		break;
-	case MoveCommand::FlipVertically:
-		currentBlock.FlipVertically();
-		break;
-	case MoveCommand::MoveDown:
-		MoveBlockDown();
-		break;
-	case MoveCommand::Discard:
-		break;
-	}
-
-}
-
 void Game::MoveBlockLeft()
 {
-	if (gameOver) return;
 	currentBlock.Move(0, -1);
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Move(0, 1);
 }
 
 void Game::MoveBlockRight()
 {
-	if (gameOver) return;
 	currentBlock.Move(0, 1);
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Move(0, -1);
 }
 
-
-
-void Game::MoveBlockDown() {
-	if (gameOver) return;
+void Game::MoveBlockDown()
+{
 	while (1) {
 		currentBlock.Move(1, 0);
 		if (IsBlockOutside() || BlockFits() == false) {
@@ -274,6 +113,30 @@ void Game::MoveBlockDown() {
 			return;
 		}
 	}
+}
+
+void Game::RotateBlockLeft()
+{
+	currentBlock.Rotate();
+	if (IsBlockOutside() || BlockFits() == false) currentBlock.UndoRotation();
+}
+
+void Game::RotateBlockRight()
+{
+	currentBlock.UndoRotation();
+	if (IsBlockOutside() || BlockFits() == false) currentBlock.Rotate();
+}
+
+void Game::FlipBlockHorizontally()
+{
+	currentBlock.FlipHorizontally();
+	if (IsBlockOutside() || BlockFits() == false) currentBlock.FlipHorizontally();
+}
+
+void Game::FlipBlockVertically()
+{
+	currentBlock.FlipVertically();
+	if (IsBlockOutside() || BlockFits() == false) currentBlock.FlipVertically();
 }
 
 bool Game::IsBlockOutside()
@@ -299,18 +162,14 @@ bool Game::IsBlockInBufferZone()
 	return false;
 }
 
-void Game::RotateBlock()
+bool Game::BlockFits()
 {
-	if (gameOver) return;
-	currentBlock.Rotate();
-	if (IsBlockOutside() || BlockFits() == false) currentBlock.UndoRotation();
+	std::vector<Position> tiles = currentBlock.GetCellPositions();
+	for (Position item : tiles) {
+		if (board.IsCellEmpty(item.row, item.column) == false) return false;
+	}
+	return true;
 }
-
-void Game::RotateBlockLeft()
-{
-
-}
-
 
 void Game::LockBlock()
 {
@@ -326,25 +185,9 @@ void Game::LockBlock()
 		board.WriteToGrid(item.row, item.column, currentBlock.id);
 	}
 
-	if (blocks.size() == 0 ) {
-		ChangeState(GameState::Transition);
+	if (blocks.size() == 0) {
+		ChangeState(GameState::Transition); //Send some signal to transition, change a variable idk
 		return;
 	}
 	currentBlock = GetRandomBlock();
-}
-
-bool Game::BlockFits()
-{
-	std::vector<Position> tiles = currentBlock.GetCellPositions();
-	for (Position item : tiles) {
-		if (board.IsCellEmpty(item.row, item.column) == false) return false;
-	}
-	return true;
-}
-
-void Game::Reset()
-{
-	board.Initialize();
-	blocks = GetAllBlocks();
-	currentBlock = GetStartingBlock();
 }

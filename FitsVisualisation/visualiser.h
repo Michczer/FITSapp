@@ -1,5 +1,4 @@
 #pragma once
-#include "game.h"
 #include "enginesnapshot.h"
 #include "eventqueue.h"
 #include "screenstate.h"

@@ -145,7 +145,7 @@
   <ItemGroup>
     <ClInclude Include="block.h" />
     <ClInclude Include="board.h" />
-    <ClInclude Include="game.h" />
+    <ClInclude Include="engine.h" />
     <ClInclude Include="gamestate.h" />
     <ClInclude Include="humanstrategy.h" />
     <ClInclude Include="movecommand.h" />
@@ -154,11 +154,13 @@
     <ClInclude Include="ramp.h" />
     <ClInclude Include="ramps.h" />
     <ClInclude Include="randomstrategy.h" />
+    <ClInclude Include="game.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="block.cpp" />
     <ClCompile Include="blocks.cpp" />
     <ClCompile Include="board.cpp" />
+    <ClCompile Include="engine.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="humanstrategy.cpp" />
     <ClCompile Include="playerstrategy.cpp" />
