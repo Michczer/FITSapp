@@ -1,3 +1,4 @@
+#pragma once
 #include "game.h"
 
 Game::Game()
@@ -12,6 +13,8 @@ Game::Game()
 	failedAttemps = 0;
 	score = 0;
 	currentBlockCount = 0;
+
+	gameOver = false;
 }
 
 Game::~Game()
@@ -31,7 +34,7 @@ void Game::ProcessMove(MoveCommand mc)
 		RotateBlockRight();
 		break;
 	case MoveCommand::RotateCounterClockwise:
-		RotateBlockLeft(); // Popraw
+		RotateBlockLeft();
 		break;
 	case MoveCommand::FlipHorizontally:
 		FlipBlockHorizontally();
@@ -43,9 +46,12 @@ void Game::ProcessMove(MoveCommand mc)
 		MoveBlockDown();
 		break;
 	case MoveCommand::Discard:
-		bool discard = true; // Wtedy w następnym kroku gra patrzy czy discard i ustawia go na false?
+		DiscardBlock();
 		break;
 	}
+
+	CalculateScore();
+	currentBlockCount = blocks.size();
 }
 
 void Game::Reset()
@@ -53,10 +59,25 @@ void Game::Reset()
 	board.Initialize();
 	blocks = GetAllBlocks();
 	currentBlock = GetStartingBlock();
+	
+	score = 0;
+	failedAttemps = 0;
+	
 }
 
-void Game::SetRamp() //Ustawia wkładkę w board
+void Game::SetRamp(Ramp* ramp)
 {
+	board.InsertRamp(ramp);
+}
+
+void Game::SetRound(int rnd)
+{
+	round = rnd;
+}
+
+Block Game::GetCurrentBlock() const
+{
+	return currentBlock;
 }
 
 Block Game::GetRandomBlock()
@@ -75,6 +96,15 @@ Block Game::GetStartingBlock()
 	return startingBlock;
 }
 
+void Game::DiscardBlock()
+{
+	if (blocks.size() == 0) {
+		gameOver = true;
+		return;
+	}
+	currentBlock = GetRandomBlock();
+}
+
 std::vector<Block> Game::GetAllBlocks()
 {
 	return { Block1(), Block2(), Block3(), Block4(), Block5(), Block6(), Block7(), Block8(), Block9(), Block10(), Block11(), Block12(), Block13(), Block14(), Block15(), Block16() };
@@ -87,18 +117,21 @@ std::vector<Block> Game::GetStartingBlocks()
 
 void Game::MoveBlockLeft()
 {
+	if (gameOver) return;
 	currentBlock.Move(0, -1);
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Move(0, 1);
 }
 
 void Game::MoveBlockRight()
 {
+	if (gameOver) return;
 	currentBlock.Move(0, 1);
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Move(0, -1);
 }
 
 void Game::MoveBlockDown()
 {
+	if (gameOver) return;
 	while (1) {
 		currentBlock.Move(1, 0);
 		if (IsBlockOutside() || BlockFits() == false) {
@@ -117,24 +150,28 @@ void Game::MoveBlockDown()
 
 void Game::RotateBlockLeft()
 {
+	if (gameOver) return;
 	currentBlock.Rotate();
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.UndoRotation();
 }
 
 void Game::RotateBlockRight()
 {
+	if (gameOver) return;
 	currentBlock.UndoRotation();
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.Rotate();
 }
 
 void Game::FlipBlockHorizontally()
 {
+	if (gameOver) return;
 	currentBlock.FlipHorizontally();
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.FlipHorizontally();
 }
 
 void Game::FlipBlockVertically()
 {
+	if (gameOver) return;
 	currentBlock.FlipVertically();
 	if (IsBlockOutside() || BlockFits() == false) currentBlock.FlipVertically();
 }
@@ -175,7 +212,7 @@ void Game::LockBlock()
 {
 	//TEMP
 	if (!BlockFits() || blocks.size() == 0) {
-		ChangeState(GameState::Transition);
+		gameOver = true;
 		return;
 	}
 	//TEMP
@@ -186,8 +223,13 @@ void Game::LockBlock()
 	}
 
 	if (blocks.size() == 0) {
-		ChangeState(GameState::Transition); //Send some signal to transition, change a variable idk
+		gameOver = true;
 		return;
 	}
 	currentBlock = GetRandomBlock();
+}
+
+void Game::CalculateScore()
+{
+	score = board.CalculateScore();
 }

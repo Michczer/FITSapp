@@ -12,16 +12,23 @@ public:
 
 	void ProcessMove(MoveCommand mc);
 	void Reset();
-	void SetRamp();
+	void SetRamp(Ramp* ramp);
+	void SetRound(int rnd);
 
 	int round;
 	int failedAttemps;
 	int score;
 	int currentBlockCount;
 
+	Block GetCurrentBlock() const;
+
+	bool gameOver;
+
+	Board board;//Temp in public
 private:
 	Block GetRandomBlock();
 	Block GetStartingBlock();
+	void DiscardBlock();
 
 	std::vector<Block> GetAllBlocks();
 	std::vector<Block> GetStartingBlocks();
@@ -39,9 +46,9 @@ private:
 	bool BlockFits();
 	void LockBlock();
 
-	Board board;
+	void CalculateScore();
+
 	std::vector<Block> blocks;
 	std::vector<Block> startingBlocks;
 	Block currentBlock;
-
 };
