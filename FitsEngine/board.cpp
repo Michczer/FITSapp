@@ -47,6 +47,30 @@ bool Board::IsCellEmpty(int row, int column)
 	return false;
 }
 
+int Board::GetUncoveredDots()
+{
+	return ramp->GetUncoveredDots(grid);
+}
+
+int Board::GetBlockedDots()
+{
+	return ramp->GetBlockedDots(grid);
+}
+
+int Board::GetMaxHeight()
+{
+	int height = 0;
+	int highest = 0;
+	for (int row = 4; row < numRows; row++) {
+		for (int column = 0; column < numCols; column++) {
+			if (grid[row][column] != 0) {
+				height = numRows - row;
+				if (height > highest) highest = height;
+			}
+		}
+	}
+	return highest;
+}
 
 int Board::CalculateScore()
 {

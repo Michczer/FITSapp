@@ -1,13 +1,13 @@
 #include "humanstrategy.h"
-#include "engine.h"
+#include "game.h"
  
 
 HumanStrategy::HumanStrategy()
 {
-    lastMoveCommand = MoveCommand(rand() % 6);
+    
 }
 
-MoveCommand HumanStrategy::GetNextMove(EventType event)
+MoveCommand HumanStrategy::GetNextMove(EventType event, Game game)
 {
     //Left, Right, Flip V, Flip H, Down, Discard
 
@@ -40,7 +40,8 @@ MoveCommand HumanStrategy::GetNextMove(EventType event)
     return MoveCommand::Wait;
 }
 
-bool HumanStrategy::ContinueToNextRound()
+bool HumanStrategy::ContinueToNextRound(EventType event)
 {
-    return true;
+    if (event == EventType::Accept) return true;
+    else return false;
 }

@@ -21,6 +21,9 @@ public:
 	int currentBlockCount;
 
 	Block GetCurrentBlock() const;
+	void GetBoard() const; // Zwrot boardu do odczytu
+
+	void GetPlayedMove(); // Finalny wykonany ruch (różnica pomiędzy pozycją startową a końcową)
 
 	bool gameOver;
 

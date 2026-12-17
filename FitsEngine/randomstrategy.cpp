@@ -1,23 +1,17 @@
 #include "randomstrategy.h"
-#include "engine.h"
+#include "game.h"
 #include <time.h>  
 
 RandomStrategy::RandomStrategy()
 {
-    lastMoveCommand = MoveCommand(rand() % 6);
 }
 
-MoveCommand RandomStrategy::GetNextMove(EventType event)
+MoveCommand RandomStrategy::GetNextMove(EventType event, Game game)
 {
-    //Left, Right, Flip V, Flip H, Down, Discard
-    MoveCommand MC = MoveCommand(rand() % 9);
-
-    lastMoveCommand = MC;
-
-    return MC;
+    return MoveCommand(rand() % 9);
 }
 
-bool RandomStrategy::ContinueToNextRound()
+bool RandomStrategy::ContinueToNextRound(EventType event)
 {
     return true;
 }

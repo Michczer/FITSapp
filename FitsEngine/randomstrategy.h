@@ -4,6 +4,6 @@
 class RandomStrategy :public PlayerStrategy {
 public:
     RandomStrategy();
-    MoveCommand GetNextMove(EventType event);
-    bool ContinueToNextRound();
+    MoveCommand GetNextMove(EventType event, Game game);
+    bool ContinueToNextRound(EventType event);
 };

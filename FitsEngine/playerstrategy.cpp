@@ -1,23 +1,18 @@
 #pragma once
 #include "playerstrategy.h"
-#include "engine.h"
+#include "game.h"
 #include <iostream>
 
 PlayerStrategy::PlayerStrategy()
 {
-    MoveCommand MC = MoveCommand::MoveDown;
-    lastMoveCommand = MC;
 };
 
-MoveCommand PlayerStrategy::GetNextMove(EventType event)
+MoveCommand PlayerStrategy::GetNextMove(EventType event, Game game)
 {
-    MoveCommand MC = MoveCommand::MoveDown;
-    lastMoveCommand = MC;
-    return lastMoveCommand;
+    return MoveCommand::Wait;;
 }
 
-bool PlayerStrategy::ContinueToNextRound()
+bool PlayerStrategy::ContinueToNextRound(EventType event)
 {
     return true;
 }
-;

@@ -80,6 +80,14 @@ Block Game::GetCurrentBlock() const
 	return currentBlock;
 }
 
+void Game::GetBoard() const
+{
+}
+
+void Game::GetPlayedMove()
+{
+}
+
 Block Game::GetRandomBlock()
 {
 	int randomIndex = rand() % blocks.size();

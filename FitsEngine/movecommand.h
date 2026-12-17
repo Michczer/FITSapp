@@ -1,6 +1,6 @@
 #pragma once
 
-struct FinalMoveCommand { //Użyte do analizu ruchu po skończeniu wykonywania go, 
+struct FinalMoveCommand {
 	int moveOffset;
 	int rotationState;
 	bool discard;

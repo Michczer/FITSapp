@@ -11,6 +11,9 @@ public:
 	void WriteToGrid(int x, int y, int value);
 	bool IsCellOutside(int row, int column);
 	bool IsCellEmpty(int row, int column);
+	int GetUncoveredDots();
+	int GetBlockedDots();
+	int GetMaxHeight();
 	int CalculateScore();
 	int grid[16][6];
 

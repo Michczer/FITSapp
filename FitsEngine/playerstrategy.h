@@ -8,7 +8,6 @@ class Game;
 class PlayerStrategy {
 public:
 	PlayerStrategy();
-	MoveCommand lastMoveCommand;
-	virtual MoveCommand GetNextMove(EventType event);
-	virtual bool ContinueToNextRound();
+	virtual MoveCommand GetNextMove(EventType event, Game game);
+	virtual bool ContinueToNextRound(EventType event);
 };

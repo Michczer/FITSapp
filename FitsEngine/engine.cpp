@@ -31,11 +31,12 @@ void Engine::ChangeState(GameState nextState)
 
 	switch (currentState) {
 	case GameState::Transition:
-		totalScore += game.score;
-		StartNextRound();
+		//totalScore += game.score;
+		//roundCounter += 1;
 		break;
 	case GameState::GameOver:
 		roundCounter = 0;
+
 		ChangeState(GameState::Playing);
 		//gameOver = true;
 		break;
@@ -52,17 +53,18 @@ void Engine::Update()
 	if (isPaused) return;
 
 	switch (currentState) {
-	case GameState::Paused:
+	case GameState::Transition:
+		StartNextRound();
 		break;
 	case GameState::Playing:
 
 		MoveCommand nextMove = MoveCommand::Wait;
 
 		if (!currentInputEvents.empty()) {
-			nextMove = currentStrategy->GetNextMove(currentInputEvents.front().type);
+			nextMove = currentStrategy->GetNextMove(currentInputEvents.front().type, game);
 		}
 		else {
-			nextMove = currentStrategy->GetNextMove(EventType::Wait);
+			nextMove = currentStrategy->GetNextMove(EventType::Wait, game);
 		}
 
 		game.ProcessMove(nextMove);
@@ -91,18 +93,25 @@ void Engine::StartNewGame()
 
 void Engine::StartNextRound()
 {
-	roundCounter += 1;
-
-	if (roundCounter > 3)
+	if (roundCounter == 3) // Koneic gry // nie pyta w tym momencie o input więc po prostu kończy/restartuje grę
 	{
-		//ChangeState(GameState::GameOver);
+		//ChangeState(GameState::GameOver); //Chwilowo od razu restartujemy
 		StartNewGame();
 	}
-	else if (currentStrategy->ContinueToNextRound())
+	else
 	{
-		game.Reset();
-		game.SetRamp(ramps[roundCounter]);
-		ChangeState(GameState::Playing);
+		bool cont = true;
+		if (!currentInputEvents.empty()) cont = currentStrategy->ContinueToNextRound(currentInputEvents.front().type);
+		else cont = currentStrategy->ContinueToNextRound(EventType::Wait);
+
+		if (cont) {
+			roundCounter += 1;
+			totalScore += game.score;
+			game.Reset();
+			game.SetRamp(ramps[roundCounter]);
+			ChangeState(GameState::Playing);
+			return;
+		}
 	}
 }
 
@@ -111,6 +120,9 @@ void Engine::DebugPrint()
 	system("cls");
 	std::cout << "--[BOARD]--" << std::endl;
 	game.board.Print();
+	std::cout << "Uncovered " << game.board.GetUncoveredDots() << std::endl;
+	std::cout << "Blocked " << game.board.GetBlockedDots() << std::endl;
+	std::cout << "Height " << game.board.GetMaxHeight() << std::endl;
 }
 
 void Engine::SetPaused(bool pause)

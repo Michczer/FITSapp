@@ -19,7 +19,7 @@ int main() {
 
 	RandomStrategy RS = RandomStrategy();
 	HumanStrategy HS = HumanStrategy();
-	engine.SetStrategy(&RS);
+	engine.SetStrategy(&HS);
 
 	//RenderSnapshot snap = make_snapshot(game);
 	EngineSnapshot snap = engine.GetSnapshot();
