@@ -11,6 +11,8 @@ public:
 	~Game();
 
 	void ProcessMove(MoveCommand mc);
+	void ProcessFinalMove(FinalMoveCommand fmc);
+
 	void Reset();
 	void SetRamp(Ramp* ramp);
 	void SetRound(int rnd);
@@ -22,8 +24,6 @@ public:
 
 	Block GetCurrentBlock() const;
 	void GetBoard() const; // Zwrot boardu do odczytu
-
-	void GetPlayedMove(); // Finalny wykonany ruch (różnica pomiędzy pozycją startową a końcową)
 
 	bool gameOver;
 

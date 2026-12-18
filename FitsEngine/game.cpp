@@ -54,6 +54,42 @@ void Game::ProcessMove(MoveCommand mc)
 	currentBlockCount = blocks.size();
 }
 
+void Game::ProcessFinalMove(FinalMoveCommand fmc)
+{
+	if (fmc.discard) ProcessMove(MoveCommand::Discard);
+	if (fmc.flip) ProcessMove(MoveCommand::FlipHorizontally);
+
+	for (int i = 0; i < fmc.rotationState; i++) {
+		ProcessMove(MoveCommand::RotateClockwise);
+	}
+	
+	int moveCount = fmc.moveOffset - currentBlock.columnOffset;
+	
+	while (moveCount != 0) {
+		if (moveCount < 0) {
+			ProcessMove(MoveCommand::MoveLeft);
+			moveCount += 1;
+			continue;
+		}
+		if (moveCount > 0) {
+			ProcessMove(MoveCommand::MoveRight);
+			moveCount -= 1;
+			continue;
+		}
+	}
+
+	//for (int i = 0; i < 10; i++) { //Wyrównanie kafelka do lewej ściany dla prostszej symulacji // Potencjalnie do przerobienia
+	//	ProcessMove(MoveCommand::MoveLeft);
+	//}
+
+	//for (int i = 0; i < fmc.moveOffset; i++) {//Ruch
+	//	ProcessMove(MoveCommand::MoveRight);
+	//}
+
+	ProcessMove(MoveCommand::MoveDown);
+
+}
+
 void Game::Reset()
 {
 	board.Initialize();
@@ -81,10 +117,6 @@ Block Game::GetCurrentBlock() const
 }
 
 void Game::GetBoard() const
-{
-}
-
-void Game::GetPlayedMove()
 {
 }
 

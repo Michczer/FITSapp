@@ -23,6 +23,7 @@ public:
 	int roundCounter;
 	int totalScore;
 	int roundScore;
+	int roundScores[4];
 
 	PlayerStrategy* currentStrategy;
 	Game game;
