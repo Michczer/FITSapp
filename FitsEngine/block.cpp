@@ -8,6 +8,8 @@ Block::Block()
 	rowOffset = 0;
 	columnOffset = 0;
 
+	fallbackColumnOffset = columnOffset;
+
 	tiles = { Position(1,0), Position(1, 1), Position(1,2), Position(1,3) };
 }
 
@@ -15,6 +17,8 @@ void Block::Move(int rows, int columns)
 {
 	rowOffset += rows;
 	columnOffset += columns;
+
+	fallbackColumnOffset = columnOffset;
 }
 
 void Block::Rotate()
@@ -65,8 +69,10 @@ void Block::FlipVertically()
 
 void Block::ResetPosition()
 {
-	columnOffset = 0;
+	columnOffset = fallbackColumnOffset;
 	rowOffset = 0;
+
+	fallbackColumnOffset = columnOffset;
 }
 
 std::vector<Position> Block::GetCellPositions()

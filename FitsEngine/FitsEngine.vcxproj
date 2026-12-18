@@ -147,6 +147,7 @@
     <ClInclude Include="board.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="gamestate.h" />
+    <ClInclude Include="greedyheuristicstrategy.h" />
     <ClInclude Include="humanstrategy.h" />
     <ClInclude Include="movecommand.h" />
     <ClInclude Include="playerstrategy.h" />
@@ -162,6 +163,7 @@
     <ClCompile Include="board.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="greedyheuristicstrategy.cpp" />
     <ClCompile Include="humanstrategy.cpp" />
     <ClCompile Include="playerstrategy.cpp" />
     <ClCompile Include="position.cpp" />

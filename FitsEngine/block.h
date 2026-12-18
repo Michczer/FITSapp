@@ -17,6 +17,9 @@ public:
 
 	int rowOffset;
 	int columnOffset;
+
+	int fallbackColumnOffset;
+
 	std::vector<Position> tiles;
 private:
 	int getGridSize();
