@@ -1,6 +1,5 @@
 #include "engine.h"
 #include <iostream>
-#include "greedyheuristicstrategy.h"
 
 Engine::Engine()
 {
@@ -59,7 +58,7 @@ void Engine::Update()
 		break;
 	case GameState::Playing:
 
-		MoveCommand nextMove = MoveCommand::Wait;
+		FinalMoveCommand nextMove = FinalMoveCommand{ 0, 0, false, false, false, false, 0 };
 
 		if (!currentInputEvents.empty()) {
 			nextMove = currentStrategy->GetNextMove(currentInputEvents.front().type, game); // Daj event type jako domyślny argument?
@@ -68,11 +67,7 @@ void Engine::Update()
 			nextMove = currentStrategy->GetNextMove(EventType::Wait, game);
 		}
 
-		//game.ProcessMove(nextMove);
-
-		GreedyHeuristicStrategy ghs = GreedyHeuristicStrategy();
-		FinalMoveCommand fmc = ghs.GetNextMoveTest(EventType::Wait, game);
-		game.ProcessFinalMove(fmc);
+		game.ProcessFinalMove(nextMove);
 
 		roundScore = game.score;
 

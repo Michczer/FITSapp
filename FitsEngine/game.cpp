@@ -57,14 +57,32 @@ void Game::ProcessMove(MoveCommand mc)
 void Game::ProcessFinalMove(FinalMoveCommand fmc)
 {
 	if (fmc.discard) ProcessMove(MoveCommand::Discard);
-	if (fmc.flip) ProcessMove(MoveCommand::FlipHorizontally);
+	if (fmc.flip_h) ProcessMove(MoveCommand::FlipHorizontally);
+	if (fmc.flip_v) ProcessMove(MoveCommand::FlipVertically);
 
-	for (int i = 0; i < fmc.rotationState; i++) {
+	int rotationCount = fmc.rotation;
+
+	/*for (int i = 0; i < fmc.rotation; i++) {
 		ProcessMove(MoveCommand::RotateClockwise);
+	}*/
+
+	while (rotationCount != 0) {
+		if (rotationCount < 0) {
+			ProcessMove(MoveCommand::RotateCounterClockwise);
+			rotationCount += 1;
+			continue;
+		}
+		if (rotationCount > 0) {
+			ProcessMove(MoveCommand::RotateClockwise);
+			rotationCount -= 1;
+			continue;
+		}
 	}
 	
 	int moveCount = fmc.moveOffset - currentBlock.columnOffset;
 	
+	// GHS chce ruch względem lewej krawędzi, HS chce ruch względem aktualnej pozycji
+
 	while (moveCount != 0) {
 		if (moveCount < 0) {
 			ProcessMove(MoveCommand::MoveLeft);
@@ -85,8 +103,7 @@ void Game::ProcessFinalMove(FinalMoveCommand fmc)
 	//for (int i = 0; i < fmc.moveOffset; i++) {//Ruch
 	//	ProcessMove(MoveCommand::MoveRight);
 	//}
-
-	ProcessMove(MoveCommand::MoveDown);
+	if(fmc.play) ProcessMove(MoveCommand::MoveDown);
 
 }
 

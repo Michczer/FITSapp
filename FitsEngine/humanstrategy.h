@@ -4,6 +4,6 @@
 class HumanStrategy :public PlayerStrategy {
 public:
     HumanStrategy();
-    MoveCommand GetNextMove(EventType event, Game game);
+    FinalMoveCommand GetNextMove(EventType event, Game game);
     bool ContinueToNextRound(EventType event);
 };

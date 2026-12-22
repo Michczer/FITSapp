@@ -6,9 +6,9 @@ RandomStrategy::RandomStrategy()
 {
 }
 
-MoveCommand RandomStrategy::GetNextMove(EventType event, Game game)
+FinalMoveCommand RandomStrategy::GetNextMove(EventType event, Game game)
 {
-    return MoveCommand(rand() % 9);
+    return FinalMoveCommand{ 0, 0, false, false, false, false, 0 };
 }
 
 bool RandomStrategy::ContinueToNextRound(EventType event)

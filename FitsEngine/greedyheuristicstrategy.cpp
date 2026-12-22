@@ -5,7 +5,7 @@ GreedyHeuristicStrategy::GreedyHeuristicStrategy()
 {
 }
 
-FinalMoveCommand GreedyHeuristicStrategy::GetNextMoveTest(EventType event, Game game)
+FinalMoveCommand GreedyHeuristicStrategy::GetNextMove(EventType event, Game game)
 {
     FinalMoveCommand best;
     for (int rot = 0; rot < 8; rot++) { // Przejdź przez 8 stanów obrotu/przewrotu
@@ -38,7 +38,7 @@ FinalMoveCommand GreedyHeuristicStrategy::GetNextMoveTest(EventType event, Game 
 
             double score = Evaluate(sim, game.board.CalculateScore());
             if (score > best.heuristic_score && legal) {
-                best = FinalMoveCommand{ blockPosition, rot, flip, false, score};
+                best = FinalMoveCommand{ blockPosition, rot, flip, false, false, true, score};
             }
         }
     }
@@ -48,7 +48,7 @@ FinalMoveCommand GreedyHeuristicStrategy::GetNextMoveTest(EventType event, Game 
     sim.ProcessMove(MoveCommand::Discard);
     double skip_score = Evaluate(sim, game.board.CalculateScore());
     if (skip_score > best.heuristic_score || game.failedAttemps > 10) {
-        best = FinalMoveCommand{ 0, 0, false, true, skip_score };
+        best = FinalMoveCommand{ 0, 0, false, false, true, true, skip_score };
     }
 
     return best;

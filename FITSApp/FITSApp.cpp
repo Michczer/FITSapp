@@ -10,6 +10,7 @@
 #include "eventqueue.h"
 #include "randomstrategy.h"
 #include "humanstrategy.h"
+#include "greedyheuristicstrategy.h"
 #include "screenstate.h"
 
 int main() {
@@ -19,7 +20,8 @@ int main() {
 
 	RandomStrategy RS = RandomStrategy();
 	HumanStrategy HS = HumanStrategy();
-	engine.SetStrategy(&HS);
+	GreedyHeuristicStrategy GHS = GreedyHeuristicStrategy();
+	engine.SetStrategy(&GHS);
 
 	//RenderSnapshot snap = make_snapshot(game);
 	EngineSnapshot snap = engine.GetSnapshot();
@@ -43,7 +45,7 @@ int main() {
 				engine.DebugPrint();
 			}
 
-			std::this_thread::sleep_for(std::chrono::milliseconds(250));
+			std::this_thread::sleep_for(std::chrono::milliseconds(50));
 		}
 	});
 

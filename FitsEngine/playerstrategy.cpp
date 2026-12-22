@@ -7,9 +7,9 @@ PlayerStrategy::PlayerStrategy()
 {
 };
 
-MoveCommand PlayerStrategy::GetNextMove(EventType event, Game game)
+FinalMoveCommand PlayerStrategy::GetNextMove(EventType event, Game game)
 {
-    return MoveCommand::Wait;;
+    return FinalMoveCommand{ 0, 0, false, false, false, false, 0 };
 }
 
 bool PlayerStrategy::ContinueToNextRound(EventType event)

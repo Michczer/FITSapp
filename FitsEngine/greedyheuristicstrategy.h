@@ -4,7 +4,7 @@
 class GreedyHeuristicStrategy :public PlayerStrategy {
 public:
     GreedyHeuristicStrategy();
-    FinalMoveCommand GetNextMoveTest(EventType event, Game game);
+    FinalMoveCommand GetNextMove(EventType event, Game game);
     bool ContinueToNextRound(EventType event);
 
 private:
